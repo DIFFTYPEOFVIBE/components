@@ -19,8 +19,8 @@ from app.metrics import PrometheusMiddleware, setup_metrics_endpoint
 
 
 app = FastAPI(
-    title="Autonomous Revenue Retention Engine",
-    description="Microservice for SaaS multi-tenant Stripe Connect OAuth, autonomous churn interception, and telemetry ingestion.",
+    title="GlobalTaxNexus Engine",
+    description="Microservice for SaaS multi-tenant economic nexus monitoring, cross-border tax compliance, and Stripe subscription entitlement ledger.",
     version="1.0.0",
 )
 
@@ -79,7 +79,9 @@ async def health_check():
 async def root():
     """Service root endpoint."""
     return {
-        "message": "Stripe Connect Integration Service is active",
+        "message": "GlobalTaxNexus Engine is active",
+        "service": "GlobalTaxNexus",
+        "domain": "https://globaltaxnexus.com",
         "docs_url": "/docs",
         "health_url": "/health",
     }

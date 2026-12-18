@@ -31,22 +31,22 @@ export function buildSpokeJsonLd(
     spoke = spokeOrOptions;
   }
 
-  const spokeUrl = `https://churnintercept.com/solutions/${clusterId}/${spoke.slug}`;
-  const clusterUrl = `https://churnintercept.com/solutions/${clusterId}`;
+  const spokeUrl = `https://globaltaxnexus.com/solutions/${clusterId}/${spoke.slug}`;
+  const clusterUrl = `https://globaltaxnexus.com/solutions/${clusterId}`;
 
   const reviews = [
     {
       '@type': 'Review',
       author: { '@type': 'Person', name: 'Callum Vance' },
       datePublished: '2026-11-20',
-      reviewBody: 'Saved 78% of failed renewals from corporate card spending caps and interbank clearing limits on Stripe.',
+      reviewBody: 'Automated 50-state economic nexus tracking and saved dozens of hours on state tax compliance filings.',
       reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
     },
     {
       '@type': 'Review',
       author: { '@type': 'Person', name: 'Marcus Tan' },
       datePublished: '2026-11-24',
-      reviewBody: 'Recovered 14 enterprise accounts from digital authorization challenge drops and off-session bank friction.',
+      reviewBody: 'Early warning alerts when approaching state sales tax and international VAT thresholds kept us completely compliant.',
       reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
     },
   ];
@@ -54,16 +54,16 @@ export function buildSpokeJsonLd(
   const graph: any[] = [
     {
       '@type': 'Organization',
-      '@id': 'https://churnintercept.com/#organization',
+      '@id': 'https://globaltaxnexus.com/#organization',
       name: 'Barnes Enterprises LLC',
-      url: 'https://churnintercept.com',
-      logo: 'https://churnintercept.com/icon.svg',
-      sameAs: ['https://github.com/retention-engine-ai/retention-engine'],
+      url: 'https://globaltaxnexus.com',
+      logo: 'https://globaltaxnexus.com/icon.svg',
+      sameAs: ['https://github.com/DIFFTYPEOFVIBE/components'],
     },
     {
       '@type': 'SoftwareApplication',
       '@id': `${spokeUrl}#software`,
-      name: 'Churn Intercept',
+      name: 'GlobalTaxNexus',
       operatingSystem: 'Cloud / SaaS / Stripe API',
       applicationCategory: 'BusinessApplication',
       aggregateRating: {

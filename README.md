@@ -1,34 +1,30 @@
-# Stripe Connect Integration Service
+# GlobalTaxNexus (GlobalTaxNexus.com)
 
-A FastAPI microservice handling SaaS multi-tenant Stripe Connect OAuth authorization, Supabase account linking, and asynchronous historical backfill orchestration.
+Autonomous Multi-Jurisdiction Economic Nexus, VAT & Cross-Border Tax Compliance Monitoring, Idempotent Webhook Ledger, and SaaS Subscription Entitlement Gating.
 
 ---
 
 ## 📁 Project Structure
 
 ```
-stripe-connect-service/
+components/
 ├── app/
-│   ├── __init__.py
-│   ├── main.py                  # FastAPI application entrypoint & middleware
-│   └── routers/
-│       ├── __init__.py
-│       ├── stripe_connect.py    # Stripe Connect OAuth endpoints (/connect, /callback)
-│       └── webhooks.py          # Stripe Connect Webhooks endpoint (/webhooks/stripe)
-├── worker.py                    # Celery app, Supabase client & task coordination
-├── backfill.py                  # 90-day Stripe subscription & invoice backfill pipeline
-├── tests/
-│   ├── __init__.py
-│   ├── test_stripe_connect.py   # OAuth & router integration tests
-│   ├── test_backfill.py         # MRR normalization, card expiry & backfill pipeline tests
-│   └── test_webhooks.py         # Stripe webhook event handling & signature verification tests
-├── Dockerfile                   # Docker build specification
-├── docker-compose.yml           # Multi-container setup (API, Celery worker, Redis)
-├── requirements.txt             # Python dependencies
-├── .env.example                 # Environment variables template
-└── README.md
-
-
+│   ├── dependencies/stripe_entitlements.py  # 402/403 entitlement gates & quota enforcement
+│   ├── models/stripe_billing.py             # SQLAlchemy 2.0 ORM models (StripeWebhookEvent, OrgEntitlement, OrgUsageCounter)
+│   ├── routers/stripe_webhooks.py           # STRIPE_WEBHOOKS_PAUSED kill-switch + monotonic ingestion
+│   ├── routers/stripe_billing.py            # Checkout & Customer Portal session dispatchers
+│   ├── services/stripe_webhook_ledger.py    # ON CONFLICT deduplication & monotonic ordering guards
+│   └── main.py                              # FastAPI application entrypoint & middleware
+├── compliance/                              # Next.js statutory compliance calculators & gate modals
+├── docs/                                    # Canonical runbooks & 24h rollout retrospectives
+├── lib/                                     # Entitlement parsing utilities & schema.org JSON-LD
+├── scripts/                                 # Canary assertions, drift probes, and triage CLI
+├── settings/billing/page.tsx                # Organization billing & quota meters dashboard
+├── supabase/migrations/                     # Supabase SQL migrations
+├── tests/                                   # Pytest & bash canary test suites
+├── alembic.ini                              # Alembic database migration configuration
+├── CHANGELOG.md                             # Version history & release notes
+└── schema.sql                               # Complete PostgreSQL DDL schema
 ```
 
 ---

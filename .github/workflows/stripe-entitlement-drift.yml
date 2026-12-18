@@ -36,10 +36,12 @@ jobs:
           echo "Zero entitlement drift detected."
 
       - name: Notify Slack on failure (optional)
-        if: failure() && secrets.SLACK_WEBHOOK_URL != ''
+        if: failure()
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
-          curl -sS -X POST -H 'Content-type: application/json' \
-            --data "{\"text\":\":warning: *Stripe Entitlement Drift Check Failed*\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\nInspect \`scripts/check_stripe_entitlement_drift.sql\` output and follow \`docs/runbooks/stripe-webhooks.md\`.\"}" \
-            "$SLACK_WEBHOOK_URL"
+          if [ -n "$SLACK_WEBHOOK_URL" ]; then
+            curl -sS -X POST -H 'Content-type: application/json' \
+              --data "{\"text\":\":warning: *Stripe Entitlement Drift Check Failed*\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\nInspect \`scripts/check_stripe_entitlement_drift.sql\` output and follow \`docs/runbooks/stripe-webhooks.md\`.\"}" \
+              "$SLACK_WEBHOOK_URL"
+          fi

@@ -66,7 +66,7 @@ jobs:
           if [ -f requirements.txt ]; then
             pip install -r requirements.txt
           fi
-          pip install pytest pytest-cov alembic httpx fastapi sqlalchemy celery resend stripe
+          pip install pytest pytest-cov alembic httpx fastapi sqlalchemy celery resend stripe python-dotenv pydantic prometheus-client psycopg2-binary
 
       - name: Dry-run Alembic migration SQL check
         run: |

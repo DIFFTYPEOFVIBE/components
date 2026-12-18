@@ -88,6 +88,11 @@ class OrgEntitlement(Base):
         DateTime(timezone=True),
         nullable=True,
     )
+    last_stripe_event_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
     max_monitored_jurisdictions: Mapped[int] = mapped_column(
         Integer,
         nullable=False,

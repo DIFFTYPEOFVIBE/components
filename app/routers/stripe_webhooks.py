@@ -371,6 +371,15 @@ async def handle_stripe_webhook(
             status_code=status_code,
             detail="Invalid Stripe webhook signature.",
         ) from exc
+    if hasattr(event, "to_dict"):
+        event = event.to_dict()
+    elif not isinstance(event, dict):
+        try:
+            event = json.loads(raw_payload.decode("utf-8"))
+        except Exception:
+            pass
+
+
 
     event_type = str(event.get("type") or "")
     event_id = str(event.get("id") or "")
@@ -387,22 +396,16 @@ async def handle_stripe_webhook(
         )
 
     if event_id:
-        existing_event = (
-            db.execute(
-                text(
-                    """
-                    SELECT event_id
-                    FROM stripe_webhook_events
-                    WHERE event_id = :event_id
-                    LIMIT 1
-                    """
-                ),
-                {"event_id": event_id},
-            )
-            .mappings()
-            .first()
+        claimed = record_webhook_event_ledger(
+            db,
+            event_id=event_id,
+            event_type=event_type,
+            event_created_ts=event_created_ts,
+            org_id=str(data_obj.get("metadata", {}).get("org_id") or "") or None if isinstance(data_obj, dict) else None,
+            stripe_object_id=str(data_obj.get("id") or "") or None if isinstance(data_obj, dict) else None,
+            livemode=bool(event.get("livemode")),
         )
-        if existing_event is not None and existing_event.get("event_id"):
+        if not claimed:
             return {
                 "status": "already_processed",
                 "received": True,

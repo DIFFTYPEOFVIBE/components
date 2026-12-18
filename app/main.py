@@ -1,12 +1,13 @@
 import os
-from fastapi import FastAPI, Header, Request
+from fastapi import Depends, FastAPI, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 
 load_dotenv()
 
 from app.routers.stripe_connect import router as stripe_connect_router
-from app.routers.webhooks import router as webhooks_router, stripe_webhook
+from app.routers.webhooks import router as webhooks_router
+from app.routers.stripe_webhooks import router as stripe_webhooks_router, handle_stripe_webhook, get_db
 from app.routers.api_keys import router as api_keys_router
 from app.routers.telemetry import router as telemetry_router
 from app.routers.saas_billing import router as saas_billing_router
@@ -56,9 +57,10 @@ app.include_router(stripe_billing_router)
 async def stripe_webhook_alias(
     request: Request,
     stripe_signature: str | None = Header(None, alias="Stripe-Signature"),
+    db=Depends(get_db),
 ):
-    """Alias for /api/v1/webhooks/stripe."""
-    return await stripe_webhook(request, stripe_signature)
+    """Direct webhook delivery to the idempotent monotonic ledger."""
+    return await handle_stripe_webhook(request, stripe_signature, db)
 
 
 

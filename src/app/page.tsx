@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CheckCircle2 } from 'lucide-react';
-import { NexusThresholdCalculator } from '@/components/compliance/NexusThresholdCalculator';
-import { MultiStateNexusSummary } from '@/components/compliance/MultiStateNexusSummary';
+import NexusThresholdCalculator from '@/components/compliance/NexusThresholdCalculator';
+import MultiStateNexusSummary from '@/components/compliance/MultiStateNexusSummary';
 
 export const metadata: Metadata = {
   title: 'GlobalTaxNexus | Autonomous Cross-Border & Multi-State Economic Nexus Monitoring',

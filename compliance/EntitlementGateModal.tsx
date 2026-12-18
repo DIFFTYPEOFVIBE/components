@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { EntitlementGateErrorState } from "../../lib/entitlements";
+import { EntitlementGateErrorState } from "@/lib/entitlements";
 
 interface EntitlementGateModalProps {
   gateState: EntitlementGateErrorState | null;

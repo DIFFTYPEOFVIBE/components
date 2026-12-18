@@ -1,0 +1,45 @@
+name: Stripe Entitlement Drift Check
+
+on:
+  schedule:
+    # Runs daily at 08:00 UTC (adjust cron as needed)
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run entitlement drift SQL check
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          # -tA outputs unaligned tuples only (no headers/footers) so empty output == zero drift
+          OUTPUT="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tA -f scripts/check_stripe_entitlement_drift.sql)"
+
+          if [ -n "$OUTPUT" ]; then
+            echo "::error::Stripe entitlement drift detected!"
+            echo "$OUTPUT"
+            echo "drift_detected=true" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          echo "Zero entitlement drift detected."
+
+      - name: Notify Slack on failure (optional)
+        if: failure() && secrets.SLACK_WEBHOOK_URL != ''
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          curl -sS -X POST -H 'Content-type: application/json' \
+            --data "{\"text\":\":warning: *Stripe Entitlement Drift Check Failed*\nRun: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\nInspect \`scripts/check_stripe_entitlement_drift.sql\` output and follow \`docs/runbooks/stripe-webhooks.md\`.\"}" \
+            "$SLACK_WEBHOOK_URL"

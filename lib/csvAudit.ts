@@ -34,6 +34,10 @@ const STATE_MAP: Record<string, string> = {
   NY: 'NY', 'NEW YORK': 'NY', NC: 'NC', 'NORTH CAROLINA': 'NC', ND: 'ND', 'NORTH DAKOTA': 'ND',
   OH: 'OH', OHIO: 'OH', OK: 'OK', OKLAHOMA: 'OK', OR: 'OR', OREGON: 'OR', PA: 'PA', PENNSYLVANIA: 'PA',
   RI: 'RI', 'RHODE ISLAND': 'RI', SC: 'SC', 'SOUTH CAROLINA': 'SC', SD: 'SD', 'SOUTH DAKOTA': 'SD',
+  TN: 'TN', TENNESSEE: 'TN', TX: 'TX', TEXAS: 'TX', UT: 'UT', UTAH: 'UT', VT: 'VT', VERMONT: 'VT',
+  VA: 'VA', VIRGINIA: 'VA', WA: 'WA', WASHINGTON: 'WA', WV: 'WV', 'WEST VIRGINIA': 'WV',
+  WI: 'WI', WISCONSIN: 'WI', WY: 'WY', WYOMING: 'WY', DC: 'DC', 'DISTRICT OF COLUMBIA': 'DC',
+};
 
 export function parseAndAuditCsv(csvText: string): AuditSummary {
   const lines = csvText.trim().split(/\r?\n/).filter(Boolean);
@@ -176,7 +180,3 @@ ORD-1013,2026-04-25,OH,82000,Webstore
 ORD-1014,2026-05-01,CO,94000,Shopify
 ORD-1015,2026-05-15,OR,50000,Shopify`;
 
-  TN: 'TN', TENNESSEE: 'TN', TX: 'TX', TEXAS: 'TX', UT: 'UT', UTAH: 'UT', VT: 'VT', VERMONT: 'VT',
-  VA: 'VA', VIRGINIA: 'VA', WA: 'WA', WASHINGTON: 'WA', WV: 'WV', 'WEST VIRGINIA': 'WV',
-  WI: 'WI', WISCONSIN: 'WI', WY: 'WY', WYOMING: 'WY', DC: 'DC', 'DISTRICT OF COLUMBIA': 'DC',
-};

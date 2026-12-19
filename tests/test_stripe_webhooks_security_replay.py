@@ -117,7 +117,7 @@ def test_duplicate_stripe_event_id_is_idempotent():
     # First delivery: event not yet seen in ledger/idempotency check -> applied
     client_first, mock_db_first = _build_webhook_client(
         [
-            _FakeResult(first_row=None),
+            _FakeResult(first_row={"event_id": "evt_dup_001"}),
             _FakeResult(
                 first_row={
                     "org_id": "org_acme",
@@ -126,7 +126,6 @@ def test_duplicate_stripe_event_id_is_idempotent():
                     "last_event_created": 1765814400,
                 }
             ),
-            _FakeResult(rowcount=1),
         ]
     )
 
@@ -151,7 +150,7 @@ def test_duplicate_stripe_event_id_is_idempotent():
     # Second delivery (exact replay of evt_dup_001): already recorded -> no-op 200
     client_replay, mock_db_replay = _build_webhook_client(
         [
-            _FakeResult(first_row={"event_id": "evt_dup_001"}),
+            _FakeResult(first_row=None),
         ]
     )
 

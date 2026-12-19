@@ -95,7 +95,7 @@ def test_stale_subscription_updated_event_does_not_overwrite_newer_state():
 
     client, mock_db = _build_webhook_client(
         [
-            _FakeResult(first_row=None),
+            _FakeResult(first_row={"event_id": "evt_sub_upd_old"}),
             _FakeResult(
                 first_row={
                     "org_id": "org_acme",
@@ -142,7 +142,7 @@ def test_stale_subscription_deleted_event_does_not_cancel_newer_active_plan():
 
     client, mock_db = _build_webhook_client(
         [
-            _FakeResult(first_row=None),
+            _FakeResult(first_row={"event_id": "evt_sub_del_old"}),
             _FakeResult(
                 first_row={
                     "org_id": "org_acme",
@@ -183,7 +183,7 @@ def test_newer_subscription_updated_event_applies_and_records_timestamp():
 
     client, mock_db = _build_webhook_client(
         [
-            _FakeResult(first_row=None),
+            _FakeResult(first_row={"event_id": "evt_sub_upd_new"}),
             _FakeResult(
                 first_row={
                     "org_id": "org_acme",

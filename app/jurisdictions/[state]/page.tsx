@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { US_JURISDICTIONS, Jurisdiction, REGULATORY_DISCLAIMER } from '@/lib/jurisdictions';
 import NexusThresholdCalculator from '@/components/compliance/NexusThresholdCalculator';
-import GlobalFooter from '@/components/GlobalFooter';
+import GlobalFooter from '@/app/components/GlobalFooter';
 
 interface StatePageProps {
   params: { state: string };

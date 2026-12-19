@@ -27,80 +27,9 @@ export interface MultiStateNexusSummaryProps {
   orgId?: string;
 }
 
-const DEFAULT_JURISDICTIONS: JurisdictionNexusConfig[] = [
-  {
-    slug: "indiana",
-    code: "IN",
-    name: "Indiana",
-    revenueThreshold: 100000,
-    transactionThreshold: null,
-    ruleMode: "revenue_only",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-  {
-    slug: "texas",
-    code: "TX",
-    name: "Texas",
-    revenueThreshold: 500000,
-    transactionThreshold: null,
-    ruleMode: "revenue_only",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-  {
-    slug: "california",
-    code: "CA",
-    name: "California",
-    revenueThreshold: 500000,
-    transactionThreshold: null,
-    ruleMode: "revenue_only",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-  {
-    slug: "new-york",
-    code: "NY",
-    name: "New York",
-    revenueThreshold: 500000,
-    transactionThreshold: 100,
-    ruleMode: "and",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-  {
-    slug: "illinois",
-    code: "IL",
-    name: "Illinois",
-    revenueThreshold: 100000,
-    transactionThreshold: null,
-    ruleMode: "revenue_only",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-  {
-    slug: "georgia",
-    code: "GA",
-    name: "Georgia",
-    revenueThreshold: 100000,
-    transactionThreshold: 200,
-    ruleMode: "or",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-  {
-    slug: "florida",
-    code: "FL",
-    name: "Florida",
-    revenueThreshold: 100000,
-    transactionThreshold: null,
-    ruleMode: "revenue_only",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-  {
-    slug: "delaware",
-    code: "DE",
-    name: "Delaware",
-    revenueThreshold: null,
-    transactionThreshold: null,
-    ruleMode: "no_sales_tax",
-    ruleSlug: "sales-tax-nexus-threshold",
-  },
-];
+import { US_JURISDICTIONS, REGULATORY_DISCLAIMER } from "@/lib/jurisdictions";
+
+const DEFAULT_JURISDICTIONS: JurisdictionNexusConfig[] = US_JURISDICTIONS as unknown as JurisdictionNexusConfig[];
 
 type StateExposureStatus = "triggered" | "approaching" | "below" | "exempt";
 

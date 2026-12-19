@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { parseAndAuditCsv, AuditSummary, StateAuditResult, SAMPLE_CSV } from '@/lib/csvAudit';
 import { StateRegistrationModal } from '@/components/compliance/StateRegistrationModal';
+import { ExecutiveAuditMemoModal } from '@/components/compliance/ExecutiveAuditMemoModal';
 import { Jurisdiction, REGULATORY_DISCLAIMER } from '@/lib/jurisdictions';
 import GlobalFooter from '../components/GlobalFooter';
 
@@ -23,6 +24,7 @@ export default function AuditPage() {
   const [activeFilter, setActiveFilter] = useState<'all' | 'triggered' | 'approaching' | 'safe'>('all');
   const [selectedJurisdiction, setSelectedJurisdiction] = useState<Jurisdiction | null>(null);
   const [selectedResult, setSelectedResult] = useState<StateAuditResult | null>(null);
+  const [isMemoModalOpen, setIsMemoModalOpen] = useState(false);
 
   function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -177,7 +179,7 @@ export default function AuditPage() {
               </div>
             </div>
 
-            {/* Filter Buttons */}
+            {/* Filter & Export Buttons */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
               <div className="flex items-center gap-2">
                 {(['all', 'triggered', 'approaching', 'safe'] as const).map((filter) => (
@@ -194,6 +196,14 @@ export default function AuditPage() {
                   </button>
                 ))}
               </div>
+
+              <button
+                onClick={() => setIsMemoModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors shadow-md shadow-cyan-500/20"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                Export Executive Memo (PDF / Print)
+              </button>
             </div>
 
             {/* State Table */}
@@ -300,6 +310,16 @@ export default function AuditPage() {
             annualTransactions={selectedResult.transactionCount}
           />
         )}
+
+        {/* Executive Audit Memo Modal */}
+        {auditData && (
+          <ExecutiveAuditMemoModal
+            isOpen={isMemoModalOpen}
+            onClose={() => setIsMemoModalOpen(false)}
+            auditData={auditData}
+          />
+        )}
+
 
       </main>
 

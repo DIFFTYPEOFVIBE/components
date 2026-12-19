@@ -46,8 +46,11 @@ export default function HomePage() {
         </Link>
 
         <nav className="flex items-center gap-6 text-sm font-medium">
+          <Link href="/audit" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors">
+            CSV Audit
+          </Link>
           <a href="#calculator" className="text-slate-300 hover:text-cyan-400 transition-colors">
-            Nexus Calculator
+            Calculator
           </a>
           <a href="#summary-matrix" className="text-slate-300 hover:text-cyan-400 transition-colors hidden md:block">
             50-State Matrix
@@ -88,17 +91,17 @@ export default function HomePage() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <a
-              href="#calculator"
+            <Link
+              href="/audit"
               className="px-7 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition-all shadow-lg shadow-cyan-500/25 flex items-center gap-2 text-sm"
             >
-              Test State Thresholds Now &rarr;
-            </a>
+              Upload Transactions CSV &rarr;
+            </Link>
             <a
-              href="#summary-matrix"
+              href="#calculator"
               className="px-7 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 font-semibold transition-colors text-sm"
             >
-              Browse 50-State Statutory Rules
+              Test State Thresholds
             </a>
           </div>
         </div>

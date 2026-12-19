@@ -48,7 +48,12 @@ export default function GlobalFooter() {
             </div>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#calculator" className="hover:text-indigo-400 transition-colors">
+                <Link href="/audit" className="hover:text-cyan-400 text-cyan-300 font-semibold transition-colors">
+                  Instant CSV Audit Tool
+                </Link>
+              </li>
+              <li>
+                <a href="/#calculator" className="hover:text-indigo-400 transition-colors">
                   Nexus Threshold Calculator
                 </a>
               </li>

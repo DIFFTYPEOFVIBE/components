@@ -224,19 +224,19 @@ jobs:
       - name: Install Node dependencies
         run: |
           if [ -f package-lock.json ]; then
-            npm ci
+            npm ci --legacy-peer-deps || npm install --legacy-peer-deps
           elif [ -f package.json ]; then
-            npm install
+            npm install --legacy-peer-deps
           fi
-          npx --yes vitest --version >/dev/null 2>&1 || npm install -D vitest
-          node -e "require.resolve('@vitest/coverage-v8')" 2>/dev/null || npm install -D @vitest/coverage-v8
+          npx --yes vitest --version >/dev/null 2>&1 || npm install -D vitest --legacy-peer-deps
+          node -e "require.resolve('@vitest/coverage-v8')" 2>/dev/null || npm install -D @vitest/coverage-v8 --legacy-peer-deps
 
       - name: Run entitlementGate unit tests with coverage threshold
         run: |
-          npx vitest run src/lib/__tests__/entitlementGate.test.ts \
+          npx vitest run lib/__tests__/entitlementGate.test.ts \
             --coverage \
             --coverage.provider=v8 \
-            --coverage.include="src/lib/entitlementGate.ts" \
+            --coverage.include="lib/entitlementGate.ts" \
             --coverage.reporter=text \
             --coverage.reporter=lcov \
             --coverage.thresholds.lines=90 \

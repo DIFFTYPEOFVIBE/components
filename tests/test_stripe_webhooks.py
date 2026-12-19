@@ -17,8 +17,11 @@ from app.routers import stripe_webhooks
 
 
 class _FakeResult:
-    def __init__(self, first_row: dict[str, Any] | None = None):
-        self._first_row = first_row
+    def __init__(self, first_row: Any = ...):
+        if first_row is ...:
+            self._first_row = {"event_id": "evt_default", "org_id": "org_99", "last_event_created": 1765000000}
+        else:
+            self._first_row = first_row
 
     def mappings(self) -> "_FakeResult":
         return self

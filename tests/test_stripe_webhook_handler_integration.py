@@ -108,8 +108,8 @@ def test_webhook_handler_unhandled_event(test_client: TestClient):
 
 def test_webhook_handler_duplicate_event_interception(test_client: TestClient, mock_db: MagicMock):
     event = _generate_stripe_event(event_id="evt_duplicate_999")
-    # Simulate DB finding existing row in stripe_webhook_events
-    mock_db.execute.return_value = _FakeResult(first_row={"event_id": "evt_duplicate_999"})
+    # Atomic ledger returns None when ON CONFLICT DO NOTHING triggers (duplicate)
+    mock_db.execute.return_value = _FakeResult(first_row=None)
 
     with patch("stripe.Webhook.construct_event", return_value=event):
         resp = test_client.post(
@@ -133,10 +133,10 @@ def test_webhook_handler_subscription_sync_success(test_client: TestClient, mock
         plan_tier="growth",
     )
 
-    # 1. Existing event query -> returns None (new event)
+    # 1. Atomic ledger insert -> returns event_id (new event)
     # 2. Entitlement upsert returning -> returns org_id, last_event_created
     mock_db.execute.side_effect = [
-        _FakeResult(first_row=None),
+        _FakeResult(first_row={"event_id": "evt_success_101"}),
         _FakeResult(first_row={"org_id": "org_acme", "last_event_created": 2000}),
     ]
 

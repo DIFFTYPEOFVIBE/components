@@ -7,7 +7,6 @@ REV="${1:-20261217_01}"
 
 # Resolve parent revision of 20261217_01 so downgrade returns to the exact prior state
 PARENT_REV="$(
-  alembic history --indicate-current 2>/dev/null || alembic heads >/dev/null
   python3 - "$REV" <<'PY'
 import re, subprocess, sys
 rev = sys.argv[1]

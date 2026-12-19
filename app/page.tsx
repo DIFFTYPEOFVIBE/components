@@ -317,8 +317,6 @@ export default function HomePage() {
       </main>
 
       <GlobalFooter />
-
-      </main>
     </div>
   );
 }

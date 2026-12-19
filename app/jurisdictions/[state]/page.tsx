@@ -199,8 +199,6 @@ export default function StateJurisdictionPage({ params }: StatePageProps) {
       </main>
 
       <GlobalFooter />
-
-      </main>
     </div>
   );
 }

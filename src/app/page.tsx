@@ -97,7 +97,14 @@ export default function HomePage() {
             </div>
 
             <div className="bg-slate-900/60 rounded-3xl border border-slate-800/80 p-6 lg:p-8 backdrop-blur-md shadow-2xl">
-              <NexusThresholdCalculator />
+              <NexusThresholdCalculator
+                stateName="California"
+                stateCode="CA"
+                stateSlug="california"
+                ruleSlug="economic-nexus-threshold"
+                defaultRevenueThreshold={500000}
+                defaultTransactionThreshold={null}
+              />
             </div>
           </div>
         </div>

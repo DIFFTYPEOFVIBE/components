@@ -189,8 +189,6 @@ export default function StateSaasTaxabilityPage({ params }: SaasPageProps) {
       </main>
 
       <GlobalFooter />
-
-      </main>
     </div>
   );
 }

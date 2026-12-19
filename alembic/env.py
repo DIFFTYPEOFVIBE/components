@@ -16,7 +16,7 @@ target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
-    url = os.environ.get("DATABASE_URL") or config.get_main_option("sqlalchemy.url")
+    url = os.environ.get("DATABASE_URL") or config.get_main_option("sqlalchemy.url") or "postgresql://postgres:postgres@localhost:5432/postgres"
     context.configure(
         url=url,
         target_metadata=target_metadata,

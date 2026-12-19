@@ -79,22 +79,48 @@ def upgrade() -> None:
     )
 
     # Ensure base org_entitlements table exists before applying ordering guards
+    from alembic import context
     conn = op.get_bind()
-    inspector = sa.inspect(conn)
-    if "org_entitlements" not in inspector.get_table_names():
-        op.create_table(
-            "org_entitlements",
-            sa.Column("org_id", sa.String(64), primary_key=True),
-            sa.Column("stripe_customer_id", sa.String(255), nullable=True),
-            sa.Column("stripe_subscription_id", sa.String(255), nullable=True),
-            sa.Column("plan_tier", sa.String(64), nullable=False, server_default="starter"),
-            sa.Column("subscription_status", sa.String(64), nullable=False, server_default="active"),
-            sa.Column("max_monitored_jurisdictions", sa.Integer(), nullable=False, server_default="5"),
-            sa.Column("monthly_rule_checks", sa.Integer(), nullable=False, server_default="1000"),
-            sa.Column("current_period_end", sa.DateTime(timezone=True), nullable=True),
-            sa.Column("last_stripe_event_at", sa.DateTime(timezone=True), nullable=True),
-            sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.text("NOW()")),
+    is_offline = context.is_offline_mode() or conn.__class__.__name__ == "MockConnection"
+
+    if is_offline:
+        op.execute(
+            """
+            CREATE TABLE IF NOT EXISTS org_entitlements (
+                org_id VARCHAR(64) PRIMARY KEY,
+                stripe_customer_id VARCHAR(255),
+                stripe_subscription_id VARCHAR(255),
+                plan_tier VARCHAR(64) NOT NULL DEFAULT 'starter',
+                subscription_status VARCHAR(64) NOT NULL DEFAULT 'active',
+                max_monitored_jurisdictions INTEGER NOT NULL DEFAULT 5,
+                monthly_rule_checks INTEGER NOT NULL DEFAULT 1000,
+                current_period_end TIMESTAMPTZ,
+                last_stripe_event_at TIMESTAMPTZ,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+            """
         )
+    else:
+        try:
+            inspector = sa.inspect(conn)
+            has_table = "org_entitlements" in inspector.get_table_names()
+        except Exception:
+            has_table = False
+
+        if not has_table:
+            op.create_table(
+                "org_entitlements",
+                sa.Column("org_id", sa.String(64), primary_key=True),
+                sa.Column("stripe_customer_id", sa.String(255), nullable=True),
+                sa.Column("stripe_subscription_id", sa.String(255), nullable=True),
+                sa.Column("plan_tier", sa.String(64), nullable=False, server_default="starter"),
+                sa.Column("subscription_status", sa.String(64), nullable=False, server_default="active"),
+                sa.Column("max_monitored_jurisdictions", sa.Integer(), nullable=False, server_default="5"),
+                sa.Column("monthly_rule_checks", sa.Integer(), nullable=False, server_default="1000"),
+                sa.Column("current_period_end", sa.DateTime(timezone=True), nullable=True),
+                sa.Column("last_stripe_event_at", sa.DateTime(timezone=True), nullable=True),
+                sa.Column("created_at", sa.DateTime(timezone=True), nullable=False, server_default=sa.text("NOW()")),
+            )
 
     # 2. Monotonic event-ordering guard on org_entitlements
     op.add_column(

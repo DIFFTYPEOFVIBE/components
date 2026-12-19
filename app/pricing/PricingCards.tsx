@@ -16,7 +16,7 @@ export default function PricingCards({
   const [loadingTier, setLoadingTier] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  async function handleCheckout(tierId: 'starter' | 'growth' | 'scale') {
+  async function handleCheckout(tierId: 'starter' | 'growth' | 'agency') {
     setLoadingTier(tierId);
     setErrorMsg(null);
 
@@ -31,7 +31,7 @@ export default function PricingCards({
         body: JSON.stringify({
           tenant_id: tenantId,
           tier: tierId,
-          success_url: `${window.location.origin}/dashboard?tenant_id=${tenantId}&checkout=success`,
+          success_url: `${window.location.origin}/settings/billing?tenant_id=${tenantId}&checkout=success`,
           cancel_url: `${window.location.origin}/pricing?tenant_id=${tenantId}&checkout=cancelled`,
         }),
       });
@@ -42,7 +42,6 @@ export default function PricingCards({
         throw new Error(data.error || data.detail || 'Failed to initialize Stripe Checkout session.');
       }
 
-      // Redirect straight to hosted Stripe Checkout
       window.location.href = data.checkout_url;
     } catch (err: unknown) {
       setErrorMsg(err instanceof Error ? err.message : 'Something went wrong starting checkout.');
@@ -76,7 +75,7 @@ export default function PricingCards({
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                   <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-600 text-white shadow">
                     <Sparkles className="w-3 h-3" />
-                    Most Popular
+                    Recommended
                   </span>
                 </div>
               )}
@@ -85,8 +84,8 @@ export default function PricingCards({
                 <div>
                   <div className="flex items-center justify-between">
                     <h2 className="text-xl font-bold text-slate-100">{plan.name}</h2>
-                    <span className="text-xs font-medium text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md">
-                      {plan.mrrCap}
+                    <span className="text-xs font-semibold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md border border-indigo-500/20">
+                      {plan.jurisdictionCap}
                     </span>
                   </div>
                   <p className="text-sm text-slate-400 mt-2">{plan.description}</p>
@@ -97,6 +96,10 @@ export default function PricingCards({
                     ${plan.price}
                   </span>
                   <span className="text-sm text-slate-400">/month</span>
+                </div>
+
+                <div className="text-xs font-medium text-emerald-400">
+                  {plan.checksCap}
                 </div>
 
                 <ul className="space-y-3 text-sm text-slate-300">

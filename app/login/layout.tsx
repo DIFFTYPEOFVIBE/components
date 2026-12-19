@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Sign In | Churn Intercept',
-  description: 'Sign in to your Churn Intercept dashboard.',
+  title: 'Sign In | GlobalTaxNexus',
+  description: 'Sign in to your GlobalTaxNexus compliance dashboard.',
   alternates: {
-    canonical: 'https://churnintercept.com/login',
+    canonical: 'https://globaltaxnexus.com/login',
   },
 };
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
+

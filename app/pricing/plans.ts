@@ -1,8 +1,9 @@
 export interface PlanTier {
-  id: 'starter' | 'growth' | 'scale';
+  id: 'starter' | 'growth' | 'agency';
   name: string;
   price: number;
-  mrrCap: string;
+  jurisdictionCap: string;
+  checksCap: string;
   description: string;
   popular?: boolean;
   features: string[];
@@ -12,46 +13,49 @@ export const PLANS: PlanTier[] = [
   {
     id: 'starter',
     name: 'Starter',
-    price: 99,
-    mrrCap: 'Up to $25k tracked MRR',
-    description: 'Essential involuntary churn prevention & basic usage decay alerts for early-stage SaaS.',
+    price: 49,
+    jurisdictionCap: '5 Monitored States',
+    checksCap: '1,000 Rule Checks / Mo',
+    description: 'Essential economic nexus surveillance for emerging merchants and early-stage SaaS.',
     features: [
-      'Up to 1,000 tracked subscribers',
-      'Stripe Connect real-time billing sync',
-      'Automated pre-expiry card update emails',
-      '14-day Silent Churn detection',
-      'Up to 50,000 SDK events / month',
+      'Up to 5 monitored US jurisdictions',
+      '1,000 automated statutory rule checks / month',
+      'Real-time threshold percentage calculation',
+      'Stripe subscription entitlement ledger sync',
+      'Email alerts when reaching 80% of nexus',
     ],
   },
   {
     id: 'growth',
     name: 'Growth',
-    price: 249,
-    mrrCap: 'Up to $100k tracked MRR',
-    description: 'Full dual-signal autonomous retention & expansion engine for scaling PLG teams.',
+    price: 149,
+    jurisdictionCap: '25 Monitored States',
+    checksCap: '10,000 Rule Checks / Mo',
+    description: 'Full multi-state surveillance and automated audit defense for high-velocity merchants.',
     popular: true,
     features: [
-      'Up to 5,000 tracked subscribers',
+      'Up to 25 monitored US jurisdictions',
+      '10,000 automated statutory rule checks / month',
       'Everything in Starter',
-      'Autonomous Silent Churn check-in sequences',
-      '90%+ Quota/Seat Expansion upgrade nudges',
-      'Real-time Slack alerts for high-MRR risks',
-      'Up to 500,000 SDK events / month',
+      'Instant CSV audit vault export (402/403 gated)',
+      'Real-time Slack & webhook notifications',
+      'Marketplace facilitator exclusion calculations',
     ],
   },
   {
-    id: 'scale',
-    name: 'Scale',
-    price: 499,
-    mrrCap: 'Up to $250k+ tracked MRR',
-    description: 'High-throughput telemetry, custom outbound webhooks, and priority processing.',
+    id: 'agency',
+    name: 'Agency / Enterprise',
+    price: 399,
+    jurisdictionCap: 'All 50 States + Global VAT/GST',
+    checksCap: '100,000 Rule Checks / Mo',
+    description: 'Comprehensive nationwide and cross-border nexus coverage with multi-entity support.',
     features: [
-      'Unlimited tracked subscribers',
+      'All 50 US states + 48 international VAT/GST regimes',
+      '100,000 automated statutory rule checks / month',
       'Everything in Growth',
-      'Signed outbound webhooks for custom CRM/in-app flows',
-      'Multi-seat team access & audit logs',
-      'Up to 2,500,000 SDK events / month',
-      'Priority Celery worker queue & dedicated support',
+      'Multi-entity & multi-currency surveillance',
+      'Priority dedicated webhook replay ledger',
+      'Dedicated compliance engineer review',
     ],
   },
 ];

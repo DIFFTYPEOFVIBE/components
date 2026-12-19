@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Settings | Churn Intercept',
+  title: 'Settings | GlobalTaxNexus',
   robots: {
     index: false,
     follow: false,

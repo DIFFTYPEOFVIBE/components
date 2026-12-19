@@ -109,7 +109,7 @@ const retention = createRetentionClient({
   apiKey: process.env.RETENTION_API_KEY,
 });
 
-// Track core product actions to detect Silent Churn early
+// Track core transaction actions for state nexus surveillance
 retention.track({
   customerExternalId: user.stripeCustomerId,
   eventName: 'workflow_completed',
@@ -278,7 +278,7 @@ retention.track({
               placeholder="https://hooks.slack.com/services/..."
               className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
             />
-            <p className="text-[11px] text-slate-500">Alerts for high-MRR (≥$100/mo) churn risks.</p>
+            <p className="text-[11px] text-slate-500">Alerts for state nexus threshold warnings (≥80% of statutory limit).</p>
           </div>
 
           <div className="space-y-1.5">
@@ -300,7 +300,7 @@ retention.track({
             <div>
               <p className="text-sm font-medium text-slate-200">Autonomous Resend Email Sequences</p>
               <p className="text-xs text-slate-400">
-                Automatically send pre-expiry card links, silent-churn check-ins, and upgrade nudges.
+                Automatically send 80% threshold warnings, mandatory registration notices, and audit reports.
               </p>
             </div>
           </div>

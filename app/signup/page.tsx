@@ -69,15 +69,15 @@ export default function SignupPage() {
     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
       <div className="max-w-md w-full space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold">
             <ShieldCheck className="w-4 h-4" />
-            Autonomous Revenue Retention
+            GlobalTaxNexus Surveillance Engine
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            Create your workspace
+            Launch your compliance workspace
           </h1>
           <p className="text-sm text-slate-400">
-            Run a free Day-1 Stripe MRR risk audit in under 15 minutes.
+            Audit your 50-state sales tax thresholds and cross-border VAT exposure in minutes.
           </p>
         </div>
 

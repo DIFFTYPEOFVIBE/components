@@ -1,132 +1,124 @@
 import React from 'react';
 import Link from 'next/link';
-import { ShieldCheck, Globe, Layers } from 'lucide-react';
+import { ShieldCheck, Scale, Globe } from 'lucide-react';
 
-const TOP_REGIONS = [
-  { code: 'us', flag: '🇺🇸', name: 'United States' },
-  { code: 'au', flag: '🇦🇺', name: 'Australia' },
-  { code: 'gb', flag: '🇬🇧', name: 'United Kingdom', path: 'uk' },
-  { code: 'ca', flag: '🇨🇦', name: 'Canada' },
-  { code: 'sg', flag: '🇸🇬', name: 'Singapore' },
-  { code: 'de', flag: '🇩🇪', name: 'Germany' },
-  { code: 'br', flag: '🇧🇷', name: 'Brazil' },
-  { code: 'il', flag: '🇮🇱', name: 'Israel' },
-  { code: 'li', flag: '🇱🇮', name: 'Liechtenstein' },
-  { code: 'cz', flag: '🇨🇿', name: 'Czechia' },
-  { code: 'hr', flag: '🇭🇷', name: 'Croatia' },
-  { code: 'be', flag: '🇧🇪', name: 'Belgium' },
-  { code: 'ar', flag: '🇦🇷', name: 'Argentina' },
-  { code: 'fr', flag: '🇫🇷', name: 'France' },
+const KEY_STATES = [
+  { code: 'CA', name: 'California ($500k)' },
+  { code: 'TX', name: 'Texas ($500k)' },
+  { code: 'NY', name: 'New York ($500k / 100 tx)' },
+  { code: 'FL', name: 'Florida ($100k)' },
+  { code: 'IL', name: 'Illinois ($100k / 200 tx)' },
+  { code: 'PA', name: 'Pennsylvania ($100k)' },
 ];
 
-const FEATURED_VECTORS = [
-  {
-    path: '/solutions/au/stripe-commbank-commbiz-corporate-card-limits-australia',
-    flag: '🇦🇺',
-    title: 'CommBank Limits (AU)',
-  },
-  {
-    path: '/solutions/sg/stripe-standard-chartered-singapore-straight2bank-declines',
-    flag: '🇸🇬',
-    title: 'StanChart Declines (SG)',
-  },
-  {
-    path: '/solutions/li/stripe-lgt-bank-princely-house-corporate-card-declines',
-    flag: '🇱🇮',
-    title: 'LGT Bank Declines (LI)',
-  },
-  {
-    path: '/solutions/be/stripe-peppol-bis-3-mandatory-b2b-e-invoicing-belgium',
-    flag: '🇧🇪',
-    title: 'Peppol BIS 3.0 (BE)',
-  },
-  {
-    path: '/solutions/il/stripe-israeli-delaware-flip-cross-border-us-saas-billing',
-    flag: '🇮🇱',
-    title: 'Delaware Flip (IL)',
-  },
-  {
-    path: '/solutions/br/stripe-elo-hipercard-domestic-scheme-churn-brazil',
-    flag: '🇧🇷',
-    title: 'Elo & Hipercard (BR)',
-  },
+const GLOBAL_REGIMES = [
+  { code: 'EU', flag: '🇪🇺', name: 'EU VAT One Stop Shop (OSS)' },
+  { code: 'UK', flag: '🇬🇧', name: 'UK HMRC VAT (£90k)' },
+  { code: 'CA', flag: '🇨🇦', name: 'Canada GST/HST ($30k CAD)' },
+  { code: 'AU', flag: '🇦🇺', name: 'Australia ATO GST ($75k AUD)' },
+  { code: 'SG', flag: '🇸🇬', name: 'Singapore IRAS GST ($1M SGD)' },
 ];
 
 export default function GlobalFooter() {
   return (
-    <footer className="border-t border-slate-800/80 bg-slate-950 text-slate-400 py-10 px-6 lg:px-10 mt-16">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <footer className="border-t border-slate-800/80 bg-slate-950 text-slate-400 py-12 px-6 lg:px-10 mt-20">
+      <div className="max-w-7xl mx-auto space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          <div className="lg:col-span-2 space-y-3">
-            <Link href="/" className="flex items-center gap-2 font-bold text-base text-slate-100">
-              <ShieldCheck className="w-5 h-5 text-indigo-400" />
-              <span>Churn Intercept</span>
+          <div className="lg:col-span-2 space-y-4">
+            <Link href="/" className="flex items-center gap-2.5 font-bold text-lg text-slate-100">
+              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-black text-white text-sm shadow-md shadow-indigo-600/30">
+                GTN
+              </div>
+              <span className="bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent">
+                GlobalTaxNexus
+              </span>
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Autonomous churn defense & real-time revenue recovery for B2B SaaS on Stripe.
-              Recover card declines, automate regional dunning, and protect ARR without revenue-share tax.
+              Autonomous multi-state economic nexus surveillance, statutory sales tax threshold calculation, and cross-border VAT monitoring. Gated with cryptographic Stripe billing entitlement ledgers.
             </p>
             <div className="text-xs text-slate-500">
-              By <span className="text-slate-300 font-medium">Barnes Enterprises LLC</span>.
+              Operational standard by <span className="text-slate-300 font-semibold">Barnes Enterprises LLC</span>.
             </div>
           </div>
 
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">Platform</h4>
-            <ul className="space-y-1.5 text-xs">
-              <li><Link href="/solutions" className="hover:text-indigo-400 transition-colors">Directory (66 Regions)</Link></li>
-              <li><Link href="/pricing" className="hover:text-indigo-400 transition-colors">Flat-Rate Pricing</Link></li>
-              <li><Link href="/dashboard" className="hover:text-indigo-400 transition-colors">Live Dashboard</Link></li>
-              <li><Link href="/login" className="hover:text-indigo-400 transition-colors">Sign In</Link></li>
+          <div className="space-y-3">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
+              <Scale className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Surveillance Tools</span>
+            </div>
+            <ul className="space-y-2 text-xs">
+              <li>
+                <a href="#calculator" className="hover:text-indigo-400 transition-colors">
+                  Nexus Threshold Calculator
+                </a>
+              </li>
+              <li>
+                <a href="#summary-matrix" className="hover:text-indigo-400 transition-colors">
+                  50-State Statutory Matrix
+                </a>
+              </li>
+              <li>
+                <Link href="/pricing" className="hover:text-indigo-400 transition-colors">
+                  Compliance Pricing Tiers
+                </Link>
+              </li>
+              <li>
+                <Link href="/settings/billing?org_id=org_demo" className="hover:text-indigo-400 transition-colors">
+                  Organization Quotas &amp; Limits
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className="space-y-2.5">
-            <div className="flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-indigo-400" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">Global Hubs</h4>
-            </div>
-            <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-xs">
-              {TOP_REGIONS.map((r) => (
-                <Link key={r.code} href={`/solutions/${r.path || r.code}`} className="hover:text-indigo-300 transition-colors flex items-center gap-1 truncate">
-                  <span>{r.flag}</span>
-                  <span className="truncate">{r.name}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-2.5">
-            <div className="flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-indigo-400" />
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-200">Top Playbooks</h4>
+          <div className="space-y-3">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
+              <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
+              <span>High-Volume States</span>
             </div>
             <ul className="space-y-1.5 text-xs">
-              {FEATURED_VECTORS.map((v) => (
-                <li key={v.path}>
-                  <Link href={v.path} className="hover:text-indigo-300 transition-colors flex items-center gap-1 truncate">
-                    <span>{v.flag}</span>
-                    <span className="truncate">{v.title}</span>
-                  </Link>
+              {KEY_STATES.map((s) => (
+                <li key={s.code} className="text-slate-400 hover:text-slate-200 transition-colors">
+                  {s.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-200">
+              <Globe className="w-3.5 h-3.5 text-indigo-400" />
+              <span>Cross-Border VAT/GST</span>
+            </div>
+            <ul className="space-y-1.5 text-xs">
+              {GLOBAL_REGIMES.map((r) => (
+                <li key={r.code} className="flex items-center gap-1.5 truncate text-slate-400 hover:text-slate-200 transition-colors">
+                  <span>{r.flag}</span>
+                  <span className="truncate">{r.name}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-3">
-            <span>© {new Date().getFullYear()} Barnes Enterprises LLC.</span>
-            <span className="hidden sm:inline text-slate-700">•</span>
-            <span className="text-[11px] text-slate-600">Enterprise Stripe Revenue Defense</span>
+        <div className="border-t border-slate-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div>
+            &copy; {new Date().getFullYear()} GlobalTaxNexus. All rights reserved. Registered under Barnes Enterprises LLC.
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs">
-            <Link href="/privacy" className="hover:text-indigo-400 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-indigo-400 transition-colors">Terms of Service</Link>
-            <Link href="/dpa" className="hover:text-indigo-400 transition-colors">DPA (GDPR)</Link>
-            <Link href="/cookies" className="hover:text-indigo-400 transition-colors">Cookie Policy</Link>
-            <Link href="/pricing" className="hover:text-indigo-400 transition-colors">Pricing</Link>
-            <Link href="/login" className="hover:text-indigo-400 transition-colors">Sign In</Link>
+          <div className="flex items-center gap-6">
+            <Link href="/pricing" className="hover:text-slate-400 transition-colors">
+              Pricing
+            </Link>
+            <Link href="/settings/billing?org_id=org_demo" className="hover:text-slate-400 transition-colors">
+              Billing Portal
+            </Link>
+            <a
+              href="https://github.com/DIFFTYPEOFVIBE/components"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-400 transition-colors"
+            >
+              GitHub Repository
+            </a>
           </div>
         </div>
       </div>

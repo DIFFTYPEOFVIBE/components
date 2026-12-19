@@ -27,10 +27,10 @@ export async function POST(req: NextRequest) {
     const origin =
       req.headers.get('origin') ||
       process.env.NEXT_PUBLIC_SITE_URL ||
-      'https://churnintercept.com';
+      'https://globaltaxnexus.com';
 
     const tenantId = body.tenant_id || 'self-serve-customer';
-    const successUrl = `${origin}/dashboard?tenant_id=${tenantId}&checkout=success`;
+    const successUrl = `${origin}/settings/billing?tenant_id=${tenantId}&checkout=success`;
     const cancelUrl = `${origin}/pricing?tenant_id=${tenantId}&checkout=cancelled`;
 
     // Direct Stripe API call for maximum reliability & zero dependency bloat

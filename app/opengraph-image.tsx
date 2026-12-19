@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Churn Intercept | Autonomous Revenue & Churn Intelligence';
+export const alt = 'GlobalTaxNexus | Autonomous Cross-Border & Multi-State Economic Nexus Monitoring';
 export const size = {
   width: 1200,
   height: 630,
@@ -38,16 +38,16 @@ export default async function Image() {
           }}
         >
           <span style={{ fontSize: '24px', color: '#818cf8', fontWeight: 700 }}>
-            🛡️ Churn Intercept
+            🏛️ GlobalTaxNexus
           </span>
           <span style={{ fontSize: '18px', color: '#94a3b8' }}>
-            Autonomous Revenue Defense
+            50-State Statutory Surveillance
           </span>
         </div>
 
         <h1
           style={{
-            fontSize: '64px',
+            fontSize: '60px',
             fontWeight: 800,
             textAlign: 'center',
             lineHeight: 1.15,
@@ -59,12 +59,12 @@ export default async function Image() {
             color: 'transparent',
           }}
         >
-          Autonomous Revenue & Churn Intelligence
+          Autonomous Economic Nexus &amp; Entitlement Gating
         </h1>
 
         <p
           style={{
-            fontSize: '28px',
+            fontSize: '26px',
             color: '#94a3b8',
             textAlign: 'center',
             maxWidth: '850px',
@@ -72,7 +72,7 @@ export default async function Image() {
             margin: 0,
           }}
         >
-          Intercept failed credit card renewals, corporate spending caps, and involuntary churn across 66 sovereign markets on Stripe.
+          Monitor sales tax thresholds across 50 US states and international VAT regimes with Stripe subscription entitlement gating.
         </p>
 
         <div
@@ -86,11 +86,11 @@ export default async function Image() {
             fontWeight: 600,
           }}
         >
-          <span>⚡ Sub-10s SEPA & ACH Fallbacks</span>
+          <span>⚖️ 50-State Statutory Rules</span>
           <span>•</span>
-          <span>🌍 66 Sovereign Clusters</span>
+          <span>🌍 International VAT/GST</span>
           <span>•</span>
-          <span>📈 96%+ Recovered ARR</span>
+          <span>🔒 Cryptographic Stripe Entitlements</span>
         </div>
       </div>
     ),

@@ -208,8 +208,6 @@ export default function CountryRegimePage({ params }: CountryPageProps) {
       </main>
 
       <GlobalFooter />
-
-      </main>
     </div>
   );
 }

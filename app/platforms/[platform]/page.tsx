@@ -198,8 +198,6 @@ export default function PlatformGuidePage({ params }: PlatformPageProps) {
       </main>
 
       <GlobalFooter />
-
-      </main>
     </div>
   );
 }

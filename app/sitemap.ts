@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { US_JURISDICTIONS } from '@/lib/jurisdictions';
 import { SAAS_TAXABILITY_RULES } from '@/lib/saasTaxability';
+import { INTERNATIONAL_REGIMES } from '@/lib/internationalRegimes';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://globaltaxnexus.com';
@@ -26,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/saas-taxability`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/international`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.9,
@@ -58,7 +65,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  return [...staticRoutes, ...stateRoutes, ...saasRoutes];
+  const internationalRoutes: MetadataRoute.Sitemap = INTERNATIONAL_REGIMES.map((r) => ({
+    url: `${baseUrl}/international/${r.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...stateRoutes, ...saasRoutes, ...internationalRoutes];
 }
+
 
 

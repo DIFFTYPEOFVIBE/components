@@ -150,8 +150,6 @@ export default function HomePage() {
           </a>
         </div>
       </footer>
-
-      </main>
     </div>
   );
 }

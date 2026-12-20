@@ -1,0 +1,148 @@
+export interface TradeCorridor {
+  slug: string;
+  fromCountry: string;
+  toCountry: string;
+  fromFlag: string;
+  toFlag: string;
+  title: string;
+  exportTaxTreatment: string;
+  destinationThreshold: string;
+  destinationRate: string;
+  b2cRule: string;
+  b2bRule: string;
+  invoiceNotice: string;
+  taxAuthority: string;
+  authorityUrl: string;
+}
+
+export const TRADE_CORRIDORS: TradeCorridor[] = [
+  {
+    slug: 'us-to-uk',
+    fromCountry: 'United States',
+    toCountry: 'United Kingdom',
+    fromFlag: '🇺🇸',
+    toFlag: '🇬🇧',
+    title: 'Selling from United States to United Kingdom (US ➔ UK)',
+    exportTaxTreatment: 'Zero-rated export in the US. No US state sales tax applies to services exported overseas.',
+    destinationThreshold: '£0 for non-established businesses (Mandatory UK VAT registration on 1st B2C digital sale)',
+    destinationRate: '20.0% Standard UK VAT',
+    b2cRule: 'Must register for UK VAT with HMRC or collect through a certified marketplace facilitator.',
+    b2bRule: 'B2B reverse charge applies if the UK business customer supplies a valid UK VAT Registration Number (VRN).',
+    invoiceNotice: 'Reverse charge: customer to account for VAT under Section 55A VATA 1994.',
+    taxAuthority: 'HM Revenue & Customs (HMRC)',
+    authorityUrl: 'https://www.gov.uk/topic/business-tax/vat',
+  },
+  {
+    slug: 'us-to-canada',
+    fromCountry: 'United States',
+    toCountry: 'Canada',
+    fromFlag: '🇺🇸',
+    toFlag: '🇨🇦',
+    title: 'Selling from United States to Canada (US ➔ CA)',
+    exportTaxTreatment: 'Zero-rated export under US state tax codes. No domestic US tax collected.',
+    destinationThreshold: '$30,000 CAD over rolling 12 months under CRA simplified digital economy rules.',
+    destinationRate: '5.0% Federal GST + Provincial PST/QST (up to 15.0% Combined HST)',
+    b2cRule: 'Once $30,000 CAD is exceeded, non-resident sellers must register for the CRA simplified GST/HST digital regime.',
+    b2bRule: 'Canadian GST/HST registered businesses provide their Business Number (BN) and are zero-rated under non-resident rules.',
+    invoiceNotice: 'Registered under non-resident simplified GST/HST. Canadian business customer to account for tax.',
+    taxAuthority: 'Canada Revenue Agency (CRA)',
+    authorityUrl: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses.html',
+  },
+  {
+    slug: 'us-to-european-union',
+    fromCountry: 'United States',
+    toCountry: 'European Union',
+    fromFlag: '🇺🇸',
+    toFlag: '🇪🇺',
+    title: 'Selling from United States to European Union (US ➔ EU)',
+    exportTaxTreatment: 'Exempt export from US perspective. No state sales tax.',
+    destinationThreshold: '€0 for non-EU businesses (Registration required from 1st B2C euro)',
+    destinationRate: '17% - 27% (Destination Member State VAT Rate, e.g. DE 19%, FR 20%)',
+    b2cRule: 'Register for the Non-Union One Stop Shop (OSS) to remit VAT centrally across all 27 EU member states with a single return.',
+    b2bRule: 'Article 196 EU VAT Directive reverse charge applies if customer has a valid VIES VAT identification number.',
+    invoiceNotice: 'Reverse charge: customer to account for VAT under Article 196 of Council Directive 2006/112/EC.',
+    taxAuthority: 'European Commission (Non-Union OSS)',
+    authorityUrl: 'https://taxation-customs.ec.europa.eu/vat-one-stop-shop_en',
+  },
+  {
+    slug: 'us-to-australia',
+    fromCountry: 'United States',
+    toCountry: 'Australia',
+    fromFlag: '🇺🇸',
+    toFlag: '🇦🇺',
+    title: 'Selling from United States to Australia (US ➔ AU)',
+    exportTaxTreatment: 'Zero-rated US export. No domestic state taxes.',
+    destinationThreshold: '$75,000 AUD over rolling 12 months under ATO remote consumer supplies rules.',
+    destinationRate: '10.0% Australian GST',
+    b2cRule: 'Register for simplified GST for non-residents with the Australian Taxation Office (ATO) once $75k AUD is reached.',
+    b2bRule: 'B2B transactions with Australian Business Number (ABN) holders registered for GST are not subject to simplified GST.',
+    invoiceNotice: 'Customer has quoted an active ABN; supply treated as reverse charge under Subdivision 84-E.',
+    taxAuthority: 'Australian Taxation Office (ATO)',
+    authorityUrl: 'https://www.ato.gov.au/business/gst/',
+  },
+  {
+    slug: 'uk-to-us',
+    fromCountry: 'United Kingdom',
+    toCountry: 'United States',
+    fromFlag: '🇬🇧',
+    toFlag: '🇺🇸',
+    title: 'Selling from United Kingdom to United States (UK ➔ US)',
+    exportTaxTreatment: 'Zero-rated export in the UK. No 20% UK VAT charged to US customers.',
+    destinationThreshold: '$100,000 - $500,000 per state under US Supreme Court Wayfair economic nexus rules.',
+    destinationRate: '0% - 10.5% State & Local Sales Tax depending on destination state',
+    b2cRule: 'UK remote sellers must track trailing 12-month sales per state. Once a threshold is crossed, must register with that state DOR.',
+    b2bRule: 'B2B sales in the US are generally subject to sales tax unless the customer provides an active State Resale Certificate.',
+    invoiceNotice: 'Out-of-state remote seller: no sales tax collected unless economic nexus established.',
+    taxAuthority: '50 State Departments of Revenue (CDTFA, TX Comptroller, NY Tax, etc.)',
+    authorityUrl: 'https://globaltaxnexus.com/jurisdictions',
+  },
+  {
+    slug: 'canada-to-us',
+    fromCountry: 'Canada',
+    toCountry: 'United States',
+    fromFlag: '🇨🇦',
+    toFlag: '🇺🇸',
+    title: 'Selling from Canada to United States (CA ➔ US)',
+    exportTaxTreatment: 'Zero-rated export in Canada under Part IX of the Excise Tax Act. No GST/HST charged.',
+    destinationThreshold: '$100,000 or $500,000 per state economic nexus threshold.',
+    destinationRate: 'State and local sales tax based on delivery address (0% - 10.5%)',
+    b2cRule: 'Canadian merchants must monitor gross US state volume. Crossing state thresholds requires registering for a state seller permit.',
+    b2bRule: 'US B2B transactions are taxable unless an active State Resale or Exemption Certificate is verified.',
+    invoiceNotice: 'Canadian cross-border supply: sales tax calculated per destination state economic nexus rules.',
+    taxAuthority: 'US State Departments of Revenue (50 States + DC)',
+    authorityUrl: 'https://globaltaxnexus.com/jurisdictions',
+  },
+  {
+    slug: 'india-to-us',
+    fromCountry: 'India',
+    toCountry: 'United States',
+    fromFlag: '🇮🇳',
+    toFlag: '🇺🇸',
+    title: 'Selling from India to United States (IN ➔ US)',
+    exportTaxTreatment: 'Export of services is zero-rated under IGST with Letter of Undertaking (LUT).',
+    destinationThreshold: '$100,000 or $500,000 per US state economic nexus threshold.',
+    destinationRate: 'State and local sales tax based on client state rules (0% - 10.5%)',
+    b2cRule: 'Indian IT & SaaS exporters must track US customer state destinations to comply with individual state sales tax thresholds.',
+    b2bRule: 'B2B software sales in states like Texas and New York are taxable unless customer holds state exemption certificate.',
+    invoiceNotice: 'Supply of service exported under LUT without payment of IGST. Subject to US state economic nexus.',
+    taxAuthority: 'US State Departments of Revenue (50 States + DC)',
+    authorityUrl: 'https://globaltaxnexus.com/jurisdictions',
+  },
+  {
+    slug: 'uk-to-european-union',
+    fromCountry: 'United Kingdom',
+    toCountry: 'European Union',
+    fromFlag: '🇬🇧',
+    toFlag: '🇪🇺',
+    title: 'Selling from United Kingdom to European Union (Post-Brexit UK ➔ EU)',
+    exportTaxTreatment: 'Post-Brexit export from UK: zero-rated UK VAT with proof of overseas export.',
+    destinationThreshold: '€0 for non-EU businesses (Registration required from 1st euro of B2C digital sales)',
+    destinationRate: '17% - 27% (Destination Member State VAT Rate)',
+    b2cRule: 'UK non-EU sellers must register for the EU Non-Union One Stop Shop (OSS) or IOSS to remit VAT across member states.',
+    b2bRule: 'Article 196 reverse charge applies to B2B customers with verified VIES VAT numbers.',
+    invoiceNotice: 'Post-Brexit supply of services: reverse charge under Article 196 of Directive 2006/112/EC.',
+    taxAuthority: 'European Commission (Non-Union OSS Portal)',
+    authorityUrl: 'https://taxation-customs.ec.europa.eu/vat-one-stop-shop_en',
+  },
+
+];

@@ -5,6 +5,9 @@ import { INTERNATIONAL_REGIMES } from '@/lib/internationalRegimes';
 import { PLATFORM_GUIDES } from '@/lib/platforms';
 import { STATE_PERMIT_GUIDES } from '@/lib/permits';
 import { TRADE_CORRIDORS } from '@/lib/crossBorderCorridors';
+import { STATE_TAX_RATES_ALL } from '@/lib/rates';
+import { DECISION_ENGINE_DATA } from '@/lib/decisionEngine';
+import { INDUSTRY_GUIDES } from '@/lib/industries';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://globaltaxnexus.com';
@@ -18,6 +21,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/audit`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/rates`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/do-i-need-to-collect`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/industries`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.95,
@@ -114,6 +135,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const rateRoutes: MetadataRoute.Sitemap = STATE_TAX_RATES_ALL.map((r) => ({
+    url: `${baseUrl}/rates/${r.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  const decisionRoutes: MetadataRoute.Sitemap = DECISION_ENGINE_DATA.map((d) => ({
+    url: `${baseUrl}/do-i-need-to-collect/${d.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  const industryRoutes: MetadataRoute.Sitemap = INDUSTRY_GUIDES.map((i) => ({
+    url: `${baseUrl}/industries/${i.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...stateRoutes,
@@ -122,7 +164,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...internationalRoutes,
     ...corridorRoutes,
     ...platformRoutes,
+    ...rateRoutes,
+    ...decisionRoutes,
+    ...industryRoutes,
   ];
+}
 }
 
 

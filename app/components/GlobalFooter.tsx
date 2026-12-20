@@ -53,23 +53,38 @@ export default function GlobalFooter() {
                 </Link>
               </li>
               <li>
-                <a href="/#calculator" className="hover:text-indigo-400 transition-colors">
-                  Nexus Threshold Calculator
-                </a>
-              </li>
-              <li>
-                <a href="#summary-matrix" className="hover:text-indigo-400 transition-colors">
-                  50-State Statutory Matrix
-                </a>
-              </li>
-              <li>
-                <Link href="/pricing" className="hover:text-indigo-400 transition-colors">
-                  Compliance Pricing Tiers
+                <Link href="/rates" className="hover:text-cyan-400 text-slate-300 transition-colors">
+                  50-State Sales Tax Rates
                 </Link>
               </li>
               <li>
-                <Link href="/settings/billing?org_id=org_demo" className="hover:text-indigo-400 transition-colors">
-                  Organization Quotas &amp; Limits
+                <Link href="/do-i-need-to-collect" className="hover:text-cyan-400 text-slate-300 transition-colors">
+                  Do I Need to Collect? Hub
+                </Link>
+              </li>
+              <li>
+                <Link href="/industries" className="hover:text-cyan-400 text-slate-300 transition-colors">
+                  Industry Compliance Guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/jurisdictions" className="hover:text-indigo-400 transition-colors">
+                  50-State Nexus Matrix
+                </Link>
+              </li>
+              <li>
+                <Link href="/permits" className="hover:text-indigo-400 transition-colors">
+                  State Permit Applications
+                </Link>
+              </li>
+              <li>
+                <Link href="/saas-taxability" className="hover:text-indigo-400 transition-colors">
+                  SaaS Taxability Hub
+                </Link>
+              </li>
+              <li>
+                <Link href="/cross-border" className="hover:text-indigo-400 transition-colors">
+                  Cross-Border Trade Corridors
                 </Link>
               </li>
             </ul>

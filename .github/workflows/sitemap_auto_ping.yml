@@ -1,0 +1,18 @@
+name: Continuous Deployment Sitemap Ping
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/seo/instant_sitemap_ping.py
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'c4d92eb710a349bc982a393962d3a958' }}

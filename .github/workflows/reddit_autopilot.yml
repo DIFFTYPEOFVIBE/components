@@ -1,0 +1,25 @@
+name: Reddit Marketing Autopilot
+
+on:
+  schedule:
+    - cron: '0 14 * * 2,5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run simulation without posting'
+        required: false
+        default: 'true'
+
+jobs:
+  reddit-post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/marketing/reddit_autopilot.py ${{ github.event.inputs.dry_run == 'false' && '' || '--dry-run' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reddit-marketing-log
+          path: reports/reddit_marketing_log.md

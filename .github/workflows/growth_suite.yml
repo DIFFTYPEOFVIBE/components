@@ -1,0 +1,20 @@
+name: Master Enterprise Growth Suite
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  growth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/seo/growth_suite.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-suite-report
+          path: reports/growth_suite_audit.md

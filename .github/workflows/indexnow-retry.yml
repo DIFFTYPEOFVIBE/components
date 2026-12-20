@@ -1,0 +1,18 @@
+name: IndexNow Retry Queue
+
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/seo/indexnow_retry.py
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'c4d92eb710a349bc982a393962d3a958' }}

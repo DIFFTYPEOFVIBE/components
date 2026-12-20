@@ -1,0 +1,20 @@
+name: Reddit Autonomous Comment Responder
+
+on:
+  schedule:
+    - cron: '0 */4 * * *'
+  workflow_dispatch:
+
+jobs:
+  responder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/marketing/reddit_comment_responder.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reddit-replied-comments
+          path: reports/reddit_replied_comments.json

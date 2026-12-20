@@ -1,0 +1,22 @@
+name: Friday Stripe Payout & Treasury Audit
+
+on:
+  schedule:
+    - cron: '0 15 * * 5'
+  workflow_dispatch:
+
+jobs:
+  payout-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/analytics/stripe_payout_tracker.py
+        env:
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stripe-payout-digest
+          path: reports/stripe_payout_digest.md

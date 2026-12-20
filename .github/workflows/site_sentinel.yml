@@ -1,0 +1,20 @@
+name: 404 & Performance Sentinel
+
+on:
+  schedule:
+    - cron: '0 5 * * 0'
+  workflow_dispatch:
+
+jobs:
+  sentinel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/seo/site_sentinel.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-health-report
+          path: reports/sentinel_health_report.md

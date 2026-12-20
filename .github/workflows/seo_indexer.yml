@@ -1,0 +1,18 @@
+name: Master Batch SEO Indexer
+
+on:
+  schedule:
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  batch-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/seo/daily_seo_indexer.py 2000
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'c4d92eb710a349bc982a393962d3a958' }}

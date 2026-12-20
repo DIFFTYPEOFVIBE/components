@@ -1,0 +1,28 @@
+name: Daily SEO Indexer
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+    inputs:
+      batch_size:
+        description: 'Batch size for URL rotation'
+        required: false
+        default: '1000'
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/seo/daily_seo_indexer.py ${{ github.event.inputs.batch_size || '1000' }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'c4d92eb710a349bc982a393962d3a958' }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daily-indexing-report
+          path: reports/daily_seo_indexing_report.md

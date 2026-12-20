@@ -1,0 +1,29 @@
+name: Google Rapid Indexer
+
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  push:
+    paths:
+      - 'app/**/page.tsx'
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Optional single target URL'
+        required: false
+
+jobs:
+  google-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python scripts/seo/google_indexer.py ${{ github.event.inputs.target_url }}
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-indexing-report
+          path: reports/google_indexing_report.md

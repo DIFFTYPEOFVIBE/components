@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import NexusThresholdCalculator from '@/components/compliance/NexusThresholdCalculator';
 import MultiStateNexusSummary from '@/components/compliance/MultiStateNexusSummary';
+import InstantNexusLeadCapture from '@/components/compliance/InstantNexusLeadCapture';
 import GlobalFooter from './components/GlobalFooter';
 
 export const metadata: Metadata = {
@@ -104,6 +105,11 @@ export default function HomePage() {
               Test State Thresholds
             </a>
           </div>
+          {/* Above-The-Fold SXO Lead Capture Estimator */}
+          <div className="pt-8">
+            <InstantNexusLeadCapture />
+          </div>
+
         </div>
 
         {/* Real-Time Compliance Metrics Grid */}

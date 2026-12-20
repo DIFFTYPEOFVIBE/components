@@ -1,0 +1,54 @@
+# GlobalTaxNexus — Full Institutional Knowledge Base & Regulatory Ontology
+
+> Autonomous Multi-State & Cross-Border Sales Tax Compliance Engine
+> Publisher: Barnes Enterprises LLC
+> Canonical URL: https://globaltaxnexus.com/
+> Sitemaps: https://globaltaxnexus.com/sitemap.xml
+> LLMs Index: https://globaltaxnexus.com/llms.txt
+
+---
+
+## 1. Executive Platform Architecture
+GlobalTaxNexus provides autonomous multi-state economic nexus surveillance, statutory sales tax threshold calculation, and cross-border digital VAT/GST compliance. Built for e-commerce merchants (Shopify, Amazon, WooCommerce), SaaS platforms (Stripe Billing), and cross-border trade corridors.
+
+### Primary Functional Tools:
+1. **Self-Serve In-Browser CSV Nexus Audit Engine** (`https://globaltaxnexus.com/audit`):
+   Client-side parsing evaluating gross in-state sales, direct exposure, and marketplace facilitator deductions without data leaving the user's browser.
+2. **50-State Sales Tax Rates & Sourcing Directory** (`https://globaltaxnexus.com/rates`):
+   State base rates, average combined local surtaxes, destination vs. origin sourcing, and shipping/grocery taxability across all 50 states + DC.
+3. **50-State "Do I Need to Collect?" Decision Engine** (`https://globaltaxnexus.com/do-i-need-to-collect`):
+   Interactive 4-step statutory compliance flowcharts evaluating physical presence, Wayfair thresholds, and marketplace rules.
+4. **65 Sovereign Digital VAT/GST Regimes** (`https://globaltaxnexus.com/international`):
+   Comprehensive non-resident tax manuals covering UK HMRC, EU OSS, Japan JCT, Canada CRA, Australia ATO, Brazil IBS/CBS, Philippines BIR RA 12023, and 58+ other regimes.
+5. **33 Bilateral Trade Corridors** (`https://globaltaxnexus.com/cross-border`):
+   Export zero-rating protocols, non-resident import thresholds, and mandatory invoice disclosures for major trade routes.
+6. **Competitor & Alternatives Comparison Hub** (`https://globaltaxnexus.com/compare`):
+   Commercial evaluations vs. Avalara, TaxJar, Anrok, and Stripe Tax.
+
+---
+
+## 2. Transparent Commercial Pricing Tiers
+- **Starter Plan**: $49.00 / month
+  - 5 Monitored US Jurisdictions
+  - 1,000 automated statutory rule checks / month
+  - Real-time threshold percentage calculation
+  - Stripe subscription entitlement ledger sync
+- **Growth Plan (Most Popular)**: $149.00 / month
+  - 25 Monitored US Jurisdictions
+  - 10,000 automated statutory checks / month
+  - Instant CSV audit vault export
+  - Real-time Slack & webhook notifications
+  - Marketplace facilitator exclusion calculations
+- **Agency / Enterprise Plan**: $399.00 / month
+  - All 50 US States + 65 International VAT/GST Regimes
+  - 100,000 automated statutory checks / month
+  - Multi-entity and multi-currency surveillance
+  - Priority dedicated webhook replay ledger
+
+---
+
+## 3. Top Commercial Alternatives Comparisons
+- **vs. Avalara (AvaTax)**: GlobalTaxNexus offers transparent $49–$399/mo self-serve pricing with zero annual contract lock-in, compared to Avalara's $5,000–$35,000+ mandatory annual commitments and complex enterprise setup.
+- **vs. TaxJar**: GlobalTaxNexus provides true global coverage across 65 sovereign nations and 33 bilateral trade corridors, whereas TaxJar remains predominantly US-focused with escalating post-acquisition pricing.
+- **vs. Anrok**: GlobalTaxNexus delivers self-serve access for all business models ($49–$399/mo) with multi-channel Shopify/Amazon support, whereas Anrok requires mandatory $8,000–$15,000/yr enterprise commitments for pure SaaS only.
+- **vs. Stripe Tax**: GlobalTaxNexus operates on a predictable flat monthly fee ($49–$399/mo) and aggregates multi-channel sales across Amazon, Shopify, and QuickBooks, whereas Stripe Tax charges an uncapped 0.5% transaction fee strictly on Stripe checkout volume.

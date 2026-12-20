@@ -71,6 +71,11 @@ export default function GlobalFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/compare" className="hover:text-cyan-400 text-slate-300 transition-colors">
+                  Compare Alternatives
+                </Link>
+              </li>
+              <li>
                 <Link href="/jurisdictions" className="hover:text-indigo-400 transition-colors">
                   50-State Nexus Matrix
                 </Link>

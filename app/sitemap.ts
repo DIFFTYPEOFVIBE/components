@@ -8,6 +8,7 @@ import { TRADE_CORRIDORS } from '@/lib/crossBorderCorridors';
 import { STATE_TAX_RATES_ALL } from '@/lib/rates';
 import { DECISION_ENGINE_DATA } from '@/lib/decisionEngine';
 import { INDUSTRY_GUIDES } from '@/lib/industries';
+import { COMPETITORS } from '@/lib/competitors';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://globaltaxnexus.com';
@@ -39,6 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/industries`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/compare`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.95,
@@ -156,6 +163,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const competitorRoutes: MetadataRoute.Sitemap = COMPETITORS.map((c) => ({
+    url: `${baseUrl}/compare/${c.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...stateRoutes,
@@ -167,6 +181,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...rateRoutes,
     ...decisionRoutes,
     ...industryRoutes,
+    ...competitorRoutes,
   ];
 }
 

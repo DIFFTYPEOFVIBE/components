@@ -17,6 +17,7 @@ ROUTINES = {
     "monday": [
         ("Revenue Digest Rollup", "scripts/analytics/revenue_digest.py", []),
         ("GSC Rank & Striking Distance Tracker", "scripts/seo/gsc_rank_tracker.py", []),
+        ("Automated Lead Responder & Inbound Pipeline", "scripts/marketing/auto_lead_responder.py", []),
     ],
     "tuesday": [
         ("Reddit Marketing Autopilot", "scripts/marketing/reddit_autopilot.py", ["--dry-run"]),
@@ -27,6 +28,7 @@ ROUTINES = {
     "thursday": [
         ("Striking Distance Rank Review", "scripts/seo/gsc_rank_tracker.py", []),
         ("Instant Sitemap Search Engine Ping", "scripts/seo/instant_sitemap_ping.py", []),
+        ("Automated Lead Responder & Inbound Pipeline", "scripts/marketing/auto_lead_responder.py", []),
     ],
     "friday": [
         ("Stripe Treasury & Payout Audit", "scripts/analytics/stripe_payout_tracker.py", []),

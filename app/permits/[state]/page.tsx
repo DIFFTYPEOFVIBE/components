@@ -247,8 +247,6 @@ export default function StatePermitPage({ params }: PermitPageProps) {
       </main>
 
       <GlobalFooter />
-
-      </main>
     </div>
   );
 }

@@ -1,0 +1,60 @@
+name: 15-Minute Daily Ops Routine Orchestrator
+
+on:
+  schedule:
+    # Runs everyday at 14:00 UTC (9:00 AM EST)
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Target routine day (auto, monday, tuesday, wednesday, thursday, friday, saturday, sunday, all)'
+        required: false
+        default: 'auto'
+
+jobs:
+  run-daily-routine:
+    name: Execute Daily 15-Min Operational Routine
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Execute Daily Routine
+        run: |
+          DAY_ARG="${{ github.event.inputs.day || 'auto' }}"
+          if [ "$DAY_ARG" = "auto" ]; then
+            python scripts/automation/daily_routine_orchestrator.py
+          else
+            python scripts/automation/daily_routine_orchestrator.py --day=$DAY_ARG
+          fi
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || 'c4d92eb710a349bc982a393962d3a958' }}
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+
+      - name: Upload Daily Reports Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-ops-reports
+          path: reports/
+
+      - name: Auto-Commit Generated Reports
+        run: |
+          git config --local user.email "operations@globaltaxnexus.com"
+          git config --local user.name "GlobalTaxNexus Ops Bot"
+          git add reports/
+          if git diff --staged --quiet; then
+            echo "No report changes to commit."
+          else
+            git commit -m "chore(ops): update daily operational reports [skip ci]"
+            git push
+          fi

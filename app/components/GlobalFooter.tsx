@@ -14,9 +14,12 @@ const KEY_STATES = [
 const GLOBAL_REGIMES = [
   { code: 'EU', flag: '🇪🇺', name: 'EU VAT One Stop Shop (OSS)' },
   { code: 'UK', flag: '🇬🇧', name: 'UK HMRC VAT (£90k)' },
+  { code: 'PH', flag: '🇵🇭', name: 'Philippines BIR VAT (12%)' },
+  { code: 'KR', flag: '🇰🇷', name: 'South Korea NTS VAT (10%)' },
+  { code: 'BR', flag: '🇧🇷', name: 'Brazil Unified IBS/CBS' },
   { code: 'CA', flag: '🇨🇦', name: 'Canada GST/HST ($30k CAD)' },
   { code: 'AU', flag: '🇦🇺', name: 'Australia ATO GST ($75k AUD)' },
-  { code: 'SG', flag: '🇸🇬', name: 'Singapore IRAS GST ($1M SGD)' },
+  { code: 'IE', flag: '🇮🇪', name: 'Ireland Revenue VAT (23%)' },
 ];
 
 export default function GlobalFooter() {

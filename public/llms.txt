@@ -1,0 +1,19 @@
+# GlobalTaxNexus
+
+> Autonomous Multi-State & Cross-Border Sales Tax Compliance Engine
+
+GlobalTaxNexus provides real-time economic nexus monitoring, statutory sales tax threshold calculation, and cross-border digital VAT/GST compliance. Built for e-commerce merchants, SaaS platforms, and global trade corridors.
+
+## Core Capabilities
+- **Self-Serve CSV Nexus Audit Engine** (`https://globaltaxnexus.com/audit`): In-browser transaction parsing evaluating gross in-state sales, direct exposure, and marketplace facilitator deductions against statutory thresholds.
+- **50-State Sales Tax Rates & Sourcing Directory** (`https://globaltaxnexus.com/rates`): State base rates, average combined local surtaxes, destination vs. origin sourcing, and shipping/grocery taxability across all 50 states + DC.
+- **50-State "Do I Need to Collect?" Decision Engine** (`https://globaltaxnexus.com/do-i-need-to-collect`): 4-step statutory compliance flowcharts evaluating physical presence, Wayfair thresholds, and marketplace rules.
+- **65 Sovereign Digital VAT/GST Regimes** (`https://globaltaxnexus.com/international`): Comprehensive non-resident tax manuals covering UK HMRC, EU OSS, Japan JCT, Canada CRA, Australia ATO, Brazil IBS/CBS, Philippines BIR RA 12023, and 58+ other regimes.
+- **33 Bilateral Trade Corridors** (`https://globaltaxnexus.com/cross-border`): Export zero-rating protocols, non-resident import thresholds, and mandatory invoice disclosures for major trade routes (US ➔ UK, US ➔ Brazil, US ➔ Philippines, UK ➔ EU, etc.).
+- **Vertical Industry Tax Guides** (`https://globaltaxnexus.com/industries`): Tailored compliance manuals for Dropshipping, AI APIs, Digital Products, Subscription Boxes, Mobile Apps, Amazon FBA, Shopify, and Wholesalers.
+- **50-State Permit Registration Hub** (`https://globaltaxnexus.com/permits`): Direct state DOR application portals, registration fees, and filing checklists.
+- **SaaS Taxability Hub** (`https://globaltaxnexus.com/saas-taxability`): 29 statutory state guides classifying cloud software as Exempt, Taxable, or Partially Taxable.
+
+## Canonical Sitemaps
+- XML Sitemap: `https://globaltaxnexus.com/sitemap.xml`
+- Robots Policy: `https://globaltaxnexus.com/robots.txt`

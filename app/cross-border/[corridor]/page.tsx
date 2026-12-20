@@ -225,8 +225,6 @@ export default function TradeCorridorPage({ params }: CorridorPageProps) {
       </main>
 
       <GlobalFooter />
-
-      </main>
     </div>
   );
 }

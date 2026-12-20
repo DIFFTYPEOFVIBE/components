@@ -4,13 +4,13 @@ const LIVE_STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || '';
 
 const STRIPE_PRICES: Record<string, string> = {
   starter:
-    process.env.STRIPE_PRICE_STARTER || 'price_1UeztWPbh8fx2ZTI0JFIdj67', // $49/mo
+    process.env.STRIPE_PRICE_STARTER || 'price_1Uony1IAW9l3ogyhao9XR21o', // $49/mo
   growth:
-    process.env.STRIPE_PRICE_GROWTH || 'price_1UeztWPbh8fx2ZTIsO1nDxxI', // $149/mo
+    process.env.STRIPE_PRICE_GROWTH || 'price_1UonyFIAW9l3ogyhbX8Ah3eL', // $149/mo
   agency:
-    process.env.STRIPE_PRICE_AGENCY || process.env.STRIPE_PRICE_SCALE || 'price_1UeztWPbh8fx2ZTIpGOmeLvN', // $399/mo
+    process.env.STRIPE_PRICE_AGENCY || process.env.STRIPE_PRICE_SCALE || 'price_1UonyTIAW9l3ogyhdnjEwVNq', // $399/mo
   scale:
-    process.env.STRIPE_PRICE_SCALE || process.env.STRIPE_PRICE_AGENCY || 'price_1UeztWPbh8fx2ZTIpGOmeLvN',
+    process.env.STRIPE_PRICE_SCALE || process.env.STRIPE_PRICE_AGENCY || 'price_1UonyTIAW9l3ogyhdnjEwVNq',
 };
 
 export async function POST(req: NextRequest) {

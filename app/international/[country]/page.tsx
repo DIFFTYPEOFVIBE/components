@@ -11,9 +11,16 @@ import {
   ExternalLink,
   FileSpreadsheet,
   Landmark,
+  CheckCircle2,
+  FileText,
+  Fingerprint,
+  Layers,
+  AlertCircle,
+  HelpCircle,
 } from 'lucide-react';
 import { INTERNATIONAL_REGIMES, InternationalRegime } from '@/lib/internationalRegimes';
 import { REGULATORY_DISCLAIMER } from '@/lib/jurisdictions';
+import InternationalVatCalculator from '@/components/compliance/InternationalVatCalculator';
 import GlobalFooter from '@/app/components/GlobalFooter';
 
 interface CountryPageProps {
@@ -176,6 +183,146 @@ export default function CountryRegimePage({ params }: CountryPageProps) {
             </p>
           </div>
         </div>
+        {/* Interactive VAT Calculator */}
+        <InternationalVatCalculator
+          countryName={regime.countryName}
+          standardRate={regime.standardRate}
+          currency={regime.currency}
+          regimeType={regime.regimeType}
+          b2bReverseCharge={regime.b2bReverseCharge}
+        />
+
+        {/* OECD Evidence Sourcing Protocol */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#0c1222] border border-slate-800 space-y-5">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-cyan-400 font-bold text-sm">
+              <Fingerprint className="w-4 h-4" />
+              <h3>OECD Customer Location Sourcing Protocol ({regime.countryName})</h3>
+            </div>
+            <p className="text-xs text-slate-400">
+              Under international tax standards and {regime.taxAuthority} enforcement, digital suppliers must capture at least two non-conflicting pieces of commercial evidence to prove customer tax residency.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <span className="text-[10px] font-bold uppercase text-cyan-400 tracking-wider block">Evidence Pillar 1</span>
+              <h4 className="text-xs font-bold text-white">IP Geolocation</h4>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                IP address connecting to checkout resolving to a {regime.countryName} ISP subnet.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <span className="text-[10px] font-bold uppercase text-blue-400 tracking-wider block">Evidence Pillar 2</span>
+              <h4 className="text-xs font-bold text-white">Bank / Card BIN</h4>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Payment card issuing bank Bank Identification Number (BIN) registered in {regime.countryName}.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <span className="text-[10px] font-bold uppercase text-indigo-400 tracking-wider block">Evidence Pillar 3</span>
+              <h4 className="text-xs font-bold text-white">Billing Address</h4>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Customer-provided street or postal address inside {regime.countryName} on file.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+              <span className="text-[10px] font-bold uppercase text-emerald-400 tracking-wider block">Evidence Pillar 4</span>
+              <h4 className="text-xs font-bold text-white">SIM / Calling Code</h4>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                Mobile phone country prefix or SIM identity tied to customer 2FA verification.
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800/80 text-[11px] text-slate-400 flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>
+              If any two pieces point to {regime.countryName}, applying {regime.standardRate} {regime.regimeType} is mandatory on B2C sales.
+            </span>
+          </div>
+        </div>
+
+        {/* 4-Step Registration Roadmap */}
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#0c1222] border border-slate-800 space-y-5">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-cyan-400 font-bold text-sm">
+              <Layers className="w-4 h-4" />
+              <h3>4-Step {regime.countryName} Simplified Compliance Roadmap</h3>
+            </div>
+            <p className="text-xs text-slate-400">
+              How foreign non-resident digital businesses register, calculate, and file under {regime.taxAuthority} rules.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-bold flex items-center justify-center border border-cyan-500/20">
+                  1
+                </span>
+                <h4 className="text-xs font-bold text-white">Trailing Threshold Audit</h4>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed pl-8">
+                Monitor cumulative 12-month B2C sales against {regime.statutoryThreshold}. Zero-threshold jurisdictions obligate registration before the first transaction.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-bold flex items-center justify-center border border-cyan-500/20">
+                  2
+                </span>
+                <h4 className="text-xs font-bold text-white">Digital Vendor Registration</h4>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed pl-8">
+                Submit application via {regime.taxAuthority} online portal to receive a dedicated cross-border non-resident tax identification number.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-bold flex items-center justify-center border border-cyan-500/20">
+                  3
+                </span>
+                <h4 className="text-xs font-bold text-white">Checkout Engine Tax Sourcing</h4>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed pl-8">
+                Configure your billing checkout to collect {regime.standardRate} on verified B2C customers while recording customer B2B tax IDs for zero-rated reverse charge.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-bold flex items-center justify-center border border-cyan-500/20">
+                  4
+                </span>
+                <h4 className="text-xs font-bold text-white">Periodic Remittance &amp; FX Fixing</h4>
+              </div>
+              <p className="text-xs text-slate-400 leading-relaxed pl-8">
+                Remit collected {regime.currency} taxes quarterly using published central bank foreign exchange conversion fixing rates.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Statutory Invoicing & Reverse Charge Language */}
+        <div className="p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-3">
+          <div className="flex items-center gap-2 text-white font-bold text-sm">
+            <FileText className="w-4 h-4 text-cyan-400" />
+            <h3>Mandatory Statutory Invoicing Notice</h3>
+          </div>
+          <p className="text-xs text-slate-400">
+            When issuing B2B reverse-charge or simplified B2C cross-border invoices into {regime.countryName}, include this statutory notice:
+          </p>
+          <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-cyan-300">
+            &ldquo;Cross-border supply of electronic services. Reverse charge applies where applicable under {regime.legalBasis}.&rdquo;
+          </div>
+        </div>
+
 
         {/* Action CTA Card */}
         <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-950/40 via-[#0c1222] to-cyan-950/40 border border-cyan-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-6">

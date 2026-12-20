@@ -17,8 +17,10 @@ import {
   Layers,
   AlertCircle,
   HelpCircle,
+  ArrowLeftRight,
 } from 'lucide-react';
 import { INTERNATIONAL_REGIMES, InternationalRegime } from '@/lib/internationalRegimes';
+import { TRADE_CORRIDORS } from '@/lib/crossBorderCorridors';
 import { REGULATORY_DISCLAIMER } from '@/lib/jurisdictions';
 import InternationalVatCalculator from '@/components/compliance/InternationalVatCalculator';
 import GlobalFooter from '@/app/components/GlobalFooter';
@@ -47,6 +49,17 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
 export default function CountryRegimePage({ params }: CountryPageProps) {
   const regime = INTERNATIONAL_REGIMES.find((r) => r.slug === params.country);
   if (!regime) notFound();
+
+  const matchingCorridors = TRADE_CORRIDORS.filter((c) => {
+    const normCountry = regime.countryName.toLowerCase();
+    const normTo = c.toCountry.toLowerCase();
+    const normFrom = c.fromCountry.toLowerCase();
+    return (
+      normTo === normCountry ||
+      normFrom === normCountry ||
+      (regime.slug === 'european-union' && (c.toCountry === 'European Union' || c.fromCountry === 'European Union'))
+    );
+  });
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -319,6 +332,53 @@ export default function CountryRegimePage({ params }: CountryPageProps) {
             When issuing B2B reverse-charge or simplified B2C cross-border invoices into {regime.countryName}, include this statutory notice:
           </p>
           <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 font-mono text-xs text-cyan-300">
+        {/* Bilateral Trade Corridors Section */}
+        {matchingCorridors.length > 0 && (
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#0c1222] border border-slate-800 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 text-white font-bold text-base">
+                <ArrowLeftRight className="w-5 h-5 text-cyan-400" />
+                <h3>Bilateral Trade Corridors for {regime.countryName}</h3>
+              </div>
+              <Link
+                href="/cross-border"
+                className="text-xs text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1"
+              >
+                All 33 Corridors &rarr;
+              </Link>
+            </div>
+            <p className="text-xs text-slate-400">
+              Cross-border export zero-rating, import thresholds, and mandatory invoice disclosures for routes connecting with {regime.countryName}:
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+              {matchingCorridors.map((corridor) => (
+                <Link
+                  key={corridor.slug}
+                  href={`/cross-border/${corridor.slug}`}
+                  className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 hover:bg-slate-900 transition group space-y-2"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 text-base">
+                      <span>{corridor.fromFlag}</span>
+                      <span className="text-xs text-slate-500">➔</span>
+                      <span>{corridor.toFlag}</span>
+                    </div>
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                      {corridor.destinationRate}
+                    </span>
+                  </div>
+                  <h4 className="text-xs font-bold text-white group-hover:text-cyan-300 transition line-clamp-1">
+                    {corridor.title}
+                  </h4>
+                  <p className="text-[11px] text-slate-400 line-clamp-2">
+                    {corridor.destinationThreshold}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
             &ldquo;Cross-border supply of electronic services. Reverse charge applies where applicable under {regime.legalBasis}.&rdquo;
           </div>
         </div>

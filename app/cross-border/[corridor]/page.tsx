@@ -11,8 +11,11 @@ import {
   ExternalLink,
   FileSpreadsheet,
   FileText,
+  Globe,
+  Landmark,
 } from 'lucide-react';
 import { TRADE_CORRIDORS, TradeCorridor } from '@/lib/crossBorderCorridors';
+import { INTERNATIONAL_REGIMES } from '@/lib/internationalRegimes';
 import { REGULATORY_DISCLAIMER } from '@/lib/jurisdictions';
 import GlobalFooter from '@/app/components/GlobalFooter';
 
@@ -40,6 +43,17 @@ export async function generateMetadata({ params }: CorridorPageProps): Promise<M
 export default function TradeCorridorPage({ params }: CorridorPageProps) {
   const corridor = TRADE_CORRIDORS.find((c) => c.slug === params.corridor);
   if (!corridor) notFound();
+
+  const destRegime = INTERNATIONAL_REGIMES.find(
+    (r) =>
+      r.countryName.toLowerCase() === corridor.toCountry.toLowerCase() ||
+      (r.slug === 'european-union' && corridor.toCountry === 'European Union')
+  );
+  const origRegime = INTERNATIONAL_REGIMES.find(
+    (r) =>
+      r.countryName.toLowerCase() === corridor.fromCountry.toLowerCase() ||
+      (r.slug === 'european-union' && corridor.fromCountry === 'European Union')
+  );
 
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -193,6 +207,89 @@ export default function TradeCorridorPage({ params }: CorridorPageProps) {
             {corridor.invoiceNotice}
           </div>
         </div>
+        {/* Sovereign Regulatory Hub Cross-Links */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {destRegime ? (
+            <Link
+              href={`/international/${destRegime.slug}`}
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0c1222] to-slate-900 border border-slate-800 hover:border-cyan-500/40 transition group space-y-2"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5" />
+                  Destination Regime Guide
+                </span>
+                <span className="text-base">{destRegime.flag}</span>
+              </div>
+              <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition">
+                {destRegime.countryName} Full {destRegime.regimeType} Compliance Guide &rarr;
+              </h4>
+              <p className="text-xs text-slate-400">
+                Explore the complete {destRegime.standardRate} statutory guide, OECD evidence sourcing protocol, and 4-step registration roadmap.
+              </p>
+            </Link>
+          ) : corridor.toCountry === 'United States' ? (
+            <Link
+              href="/jurisdictions"
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0c1222] to-slate-900 border border-slate-800 hover:border-cyan-500/40 transition group space-y-2"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <Landmark className="w-3.5 h-3.5" />
+                  US Destination Matrix
+                </span>
+                <span className="text-base">🇺🇸</span>
+              </div>
+              <h4 className="text-sm font-bold text-white group-hover:text-cyan-300 transition">
+                50-State US Economic Nexus Directory &rarr;
+              </h4>
+              <p className="text-xs text-slate-400">
+                Review statutory thresholds and Department of Revenue registration requirements across all 50 states + DC.
+              </p>
+            </Link>
+          ) : null}
+
+          {origRegime ? (
+            <Link
+              href={`/international/${origRegime.slug}`}
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0c1222] to-slate-900 border border-slate-800 hover:border-blue-500/40 transition group space-y-2"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5" />
+                  Origin Country Tax Regime
+                </span>
+                <span className="text-base">{origRegime.flag}</span>
+              </div>
+              <h4 className="text-sm font-bold text-white group-hover:text-blue-300 transition">
+                {origRegime.countryName} {origRegime.regimeType} Export Guidelines &rarr;
+              </h4>
+              <p className="text-xs text-slate-400">
+                Statutory export zero-rating criteria, domestic VAT deduction rules, and foreign customer invoicing rules.
+              </p>
+            </Link>
+          ) : corridor.fromCountry === 'United States' ? (
+            <Link
+              href="/rates"
+              className="p-5 rounded-2xl bg-gradient-to-br from-[#0c1222] to-slate-900 border border-slate-800 hover:border-blue-500/40 transition group space-y-2"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <Scale className="w-3.5 h-3.5" />
+                  US Origin Tax Guide
+                </span>
+                <span className="text-base">🇺🇸</span>
+              </div>
+              <h4 className="text-sm font-bold text-white group-hover:text-blue-300 transition">
+                US State Sales Tax Rates &amp; Export Sourcing &rarr;
+              </h4>
+              <p className="text-xs text-slate-400">
+                Zero-rating export rules under US state sales tax codes and extraterritorial sourcing principles.
+              </p>
+            </Link>
+          ) : null}
+        </div>
+
 
         {/* Action CTA Card */}
         <div className="p-8 rounded-3xl bg-gradient-to-r from-blue-950/40 via-[#0c1222] to-cyan-950/40 border border-cyan-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-6">

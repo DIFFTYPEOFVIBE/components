@@ -17,7 +17,7 @@ export interface StateSalesTaxRateData {
   groceryRateFormatted: string;
   clothingTaxability: 'Fully Taxable' | 'Exempt' | 'Exempt up to threshold';
   clothingRuleDetails: string;
-  prescriptionDrugsTaxability: 'Exempt' | 'Taxable';
+  prescriptionDrugsTaxability: 'Exempt' | 'Taxable' | 'Reduced Rate';
   localJurisdictionsCount: string;
   keyDORLink: string;
 }

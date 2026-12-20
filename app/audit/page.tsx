@@ -178,6 +178,27 @@ export default function AuditPage() {
                 <div className="text-[11px] text-amber-300 mt-0.5">Watch-list</div>
               </div>
             </div>
+            {/* High-Intent Conversion Banner */}
+            {auditData.triggeredCount > 0 && (
+              <div className="p-6 rounded-2xl bg-gradient-to-r from-rose-950/40 via-[#0c1222] to-amber-950/40 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-rose-400 font-bold text-sm">
+                    <AlertTriangle className="w-4 h-4" />
+                    <h4>Action Required: Economic Nexus Established in {auditData.triggeredCount} State(s)</h4>
+                  </div>
+                  <p className="text-xs text-slate-300">
+                    You are legally obligated to register for sales tax permits before your next customer checkout. Connect Stripe or Shopify for continuous webhook monitoring to prevent failure-to-file penalties.
+                  </p>
+                </div>
+                <Link
+                  href="/pricing"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 font-bold text-xs shrink-0 shadow-lg shadow-rose-500/20"
+                >
+                  Activate Continuous Monitoring &rarr;
+                </Link>
+              </div>
+            )}
+
 
             {/* Filter & Export Buttons */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">

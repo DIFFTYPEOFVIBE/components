@@ -124,6 +124,7 @@ def build_pdf():
     story.append(Paragraph("2. Master Execution Checklist (Core 4 Disciplines &amp; Operations)", h1_style))
     story.append(Paragraph("<b>Pillar I: Programmatic SEO &amp; Organic Moat (460 Pages)</b>", h2_style))
     checklist_p1 = [
+        "<b>Ferrari 7-Pillar Benchmark Parity (100/100 Score)</b>: Automated verification via verify_ferrari_seo.py across scale (460 pages), schema, OG cards, and GEO AI indexing. [COMPLETE]",
         "<b>50-State Statutory Economic Nexus Hub (/jurisdictions/*)</b>: 52 dynamic routes covering post-Wayfair revenue thresholds ($100k-$500k), transaction limits, and DOR portal links. [COMPLETE]",
         "<b>50-State Sales Tax Rates &amp; Sourcing Directory (/rates/*)</b>: State base rates, average combined local surtaxes, origin vs destination sourcing, and shipping/grocery exemptions. [COMPLETE]",
         "<b>50-State 'Do I Need to Collect?' Decision Engine (/do-i-need-to-collect/*)</b>: 4-step compliance checklist covering physical nexus (remote staff, Amazon FBA), and marketplace rules. [COMPLETE]",
@@ -184,7 +185,7 @@ def build_pdf():
         [Paragraph("<b>Wednesday</b>", table_cell_bold), Paragraph("GSC Search Console Index Climb &amp; Sitemap Shard Validation", table_cell), Paragraph("<code>python scripts/seo/gsc_indexing_audit.py</code><br/>Review search.google.com/search-console/sitemaps", table_cell), Paragraph("15 Mins", table_cell)],
         [Paragraph("<b>Thursday</b>", table_cell_bold), Paragraph("Striking-Distance Internal Link Promotion &amp; Push Ping", table_cell), Paragraph("Inspect reports/gsc_rank_scorecard.md<br/><code>python scripts/seo/instant_sitemap_ping.py</code>", table_cell), Paragraph("15 Mins", table_cell)],
         [Paragraph("<b>Friday</b>", table_cell_bold), Paragraph("Stripe Treasury Audit &amp; Margin Reconciliation (&gt;94% Net)", table_cell), Paragraph("<code>python scripts/analytics/stripe_payout_tracker.py</code><br/>Verify bank transfers to Barnes Enterprises LLC", table_cell), Paragraph("10 Mins", table_cell)],
-        [Paragraph("<b>Saturday</b>", table_cell_bold), Paragraph("Invariant Auto-Healer &amp; Content Freshness QDF Check", table_cell), Paragraph("<code>python scripts/automation/auto_healer.py</code><br/>Verify public/llms.txt timestamp", table_cell), Paragraph("10 Mins", table_cell)],
+        [Paragraph("<b>Saturday</b>", table_cell_bold), Paragraph("Invariant Auto-Healer &amp; Ferrari 7-Pillar Benchmark (100/100)", table_cell), Paragraph("<code>python scripts/automation/auto_healer.py</code><br/><code>python scripts/seo/verify_ferrari_seo.py</code>", table_cell), Paragraph("10 Mins", table_cell)],
         [Paragraph("<b>Sunday</b>", table_cell_bold), Paragraph("404 Sentinel, Edge Latency Prober &amp; IndexNow Retry Cleanup", table_cell), Paragraph("<code>python scripts/seo/site_sentinel.py</code><br/><code>python scripts/seo/indexnow_retry.py</code>", table_cell), Paragraph("10 Mins", table_cell)],
     ]
     t_routine = Table(routine_data, colWidths=[55, 175, 205, 69])

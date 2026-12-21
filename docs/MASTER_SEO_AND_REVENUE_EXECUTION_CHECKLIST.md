@@ -33,6 +33,7 @@
 ## 2. Master Execution Checklist
 
 ### Pillar I: Programmatic SEO & Organic Search Moat
+- [x] **Ferrari 7-Pillar Benchmark Parity (100/100 Score)**: Run `python scripts/seo/verify_ferrari_seo.py` to confirm 100/100 score across edge scale (460 pages), multi-layer schema, 1200x630 OG cards, SXO conversion mesh, GEO LLM indexing, and multi-engine indexing. [VERIFIED 100/100 PASS]
 - [x] **50-State Statutory Economic Nexus Hub (`/jurisdictions/[state]`)**: 52 dynamic routes covering post-*Wayfair* thresholds ($100k-$500k), transaction limits, and DOR agency links.
 - [x] **50-State Sales Tax Rates & Sourcing Directory (`/rates/[state]`)**: State base rates, average combined municipal surtaxes, max local rates, origin vs. destination sourcing, and shipping/grocery exemptions.
 - [x] **50-State "Do I Need to Collect?" Decision Engine (`/do-i-need-to-collect/[state]`)**: 4-step compliance checklist covering physical nexus (remote staff, Amazon FBA), Wayfair rules, and marketplace facilitator laws.
@@ -152,16 +153,20 @@ Engineered for zero human engineering overhead. Each daily task requires **<15 m
      - Net GAAP margin is verified at **>94%**.
      - Automated rolling daily deposits to Barnes Enterprises LLC operating bank account are active with zero disputes or failed charges.
 
-### 🗓️ Saturday: Invariant Auto-Healer & Content Freshness (10 Mins)
+### 🗓️ Saturday: Invariant Auto-Healer, Freshness & Ferrari Benchmark (10 Mins)
 - **Time**: 12:00 PM EST (17:00 UTC)
-- **Goal**: Run automated self-healing to prevent syntax traps, broken JSX tags, or stale content decay.
+- **Goal**: Run automated self-healing to prevent syntax traps and verify the 100/100 Ferrari 7-Pillar SEO score.
 - **Action Steps**:
   1. Execute the auto-healer:
      ```bash
      python scripts/automation/auto_healer.py
      ```
-  2. Check `reports/auto_heal_log.md` to verify all 460 static routes pass 100/100 invariant checks.
-  3. Verify that `public/llms.txt` and `public/llms-full.txt` are serving updated markdown timestamps for AI crawlers.
+  2. Run the Ferrari 7-Pillar Benchmark audit:
+     ```bash
+     python scripts/seo/verify_ferrari_seo.py
+     ```
+  3. Verify `reports/ferrari_seo_scorecard.md` confirms `Overall Ferrari Score: 100 / 100 🟢`.
+  4. Verify that `public/llms.txt` and `public/llms-full.txt` are serving updated timestamps for AI crawlers.
 
 ### 🗓️ Sunday: 404 Sentinel, Edge Latency & IndexNow Queue Cleanup (10 Mins)
 - **Time**: 12:00 AM EST (05:00 UTC)

@@ -215,10 +215,86 @@ python scripts/automation/telemetry_mailer.py
 
 ---
 
-## 6. 1-Year Financial & Valuation Trajectory
+## 6. Comprehensive Financial Roadmap: Unit Economics & Valuation Scale Model
 
-| Horizon | Monthly Unique Visitors | Active Paying Subscribers | Ending MRR | Cumulative Cash | Implied Valuation (8x-12x ARR) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **3 Months (Q1)** | 48,000 | 305 | **$44,680 / mo** | $63,570 | $4,200,000 – $6,400,000 |
-| **6 Months (H1)** | 210,000 | 1,600 | **$264,000 / mo** | $585,370 | $25,000,000 – $38,000,000 |
-| **1 Year (Year-End)**| 580,000 | 3,350 | **$619,750 / mo** | **$3,320,000** | **$60,000,000 – $90,000,000+** |
+### 6.1 Unit Economics & Pricing Model (Live Stripe Infrastructure)
+- **Starter Plan ($49 / mo)**: 40% of subscriber volume. Early-stage Shopify merchants & micro-SaaS monitoring up to 5 states.
+- **Growth Plan ($149 / mo)**: 45% of subscriber volume. High-velocity merchants triggering nexus across 6–25 states; unlocks automated CSV vault & webhooks.
+- **Agency / Enterprise Plan ($399 / mo)**: 15% of subscriber volume. Fractional CFOs, CPA networks, and global exporters monitoring all 50 US states + 65 international regimes.
+- **Blended ARPU Evolution**:
+  - Months 1–3: **$146.50 / month**
+  - Months 4–6: **$165.00 / month** (natural tier expansion as customer sales increase)
+  - Months 7–12: **$185.00 / month** (CPA multi-client onboarding + enterprise cross-border volume)
+- **GAAP Gross Margin**: **>94%** (Serverless edge CDN + Neon PostgreSQL compute under $2,500/mo).
+
+---
+
+### 6.2 The 3-Month Unit Economics Matrix (Q1 Launch)
+
+| Metric | Scenario A (Conservative) | Scenario B (Target Trajectory) | Scenario C (High Growth) |
+| :--- | :--- | :--- | :--- |
+| **Monthly Unique Visitors (Traffic)** | 24,000 | **48,000** | 105,000 |
+| **SXO Estimators & Audits Run** | 1,560 | **3,120** | 6,825 |
+| **Qualified Leads Captured (`/api/leads`)** | 320 | **640** | 1,450 |
+| **New Paid Subscribers Added** | 85 | **220** | 490 |
+| **Net Active Subscribers (End of Q1)** | 125 | **305** | 685 |
+| **Ending Monthly Recurring Revenue (MRR)** | **$18,310 / mo** | **$44,680 / mo** | **$100,350 / mo** |
+| **Annualized Run Rate (ARR)** | $219,720 | **$536,160** | $1,204,200 |
+| **Cumulative Q1 Cash Collected** | **$26,940** | **$63,570** | **$142,380** |
+
+*Core Q1 Catalyst: Fast IndexNow ingestion across 364 URLs + above-the-fold SXO estimator capturing high-intent founder emails.*
+
+---
+
+### 6.3 The 6-Month Unit Economics Matrix (H1 Scale)
+
+| Metric | Scenario A (Conservative) | Scenario B (Target Trajectory) | Scenario C (High Growth) |
+| :--- | :--- | :--- | :--- |
+| **Monthly Unique Visitors (Traffic)** | 92,000 | **210,000** | 510,000 |
+| **SXO Estimators & Audits Run** | 5,980 | **13,650** | 33,150 |
+| **Qualified Leads Captured (`/api/leads`)** | 1,230 | **2,800** | 7,050 |
+| **New Paid Subscribers Added** | 240 | **680** | 1,880 |
+| **Net Active Subscribers (End of H1)** | 570 | **1,600** | 4,180 |
+| **Blended ARPU** | $155.00 / mo | **$165.00 / mo** | $165.00 / mo |
+| **Ending Monthly Recurring Revenue (MRR)** | **$88,350 / mo** | **$264,000 / mo** | **$689,700 / mo** |
+| **Annualized Run Rate (ARR)** | $1,060,200 | **$3,168,000** | $8,276,400 |
+| **Cumulative H1 Cash Collected** | **$209,440** | **$585,370** | **$1,453,920** |
+
+*Core H1 Catalyst: Head terms rank Top 3 on Google; existing customers expand from 5 to 25 monitored states (net negative revenue churn).*
+
+---
+
+### 6.4 The 1-Year Master Trajectory & Valuation Scale Model
+
+#### Month-by-Month Financial Trajectory (Target Case)
+| Month | Unique Visitors | Audits Run | Leads Captured | New Subs | Active Accounts | Blended ARPU | Ending MRR | Monthly Cash |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **M1** | 5,800 | 380 | 80 | 25 | **25** | $146.50 | **$3,660** | $3,660 |
+| **M2** | 19,500 | 1,270 | 260 | 85 | **104** | $146.50 | **$15,230** | $15,230 |
+| **M3** | 48,000 | 3,120 | 640 | 220 | **305** | $146.50 | **$44,680** | $44,680 |
+| **M4** | 92,000 | 5,980 | 1,220 | 360 | **615** | $152.00 | **$93,480** | $93,480 |
+| **M5** | 145,000 | 9,425 | 1,930 | 510 | **1,040** | $158.00 | **$164,320** | $164,320 |
+| **M6** | 210,000 | 13,650 | 2,800 | 680 | **1,600** | $165.00 | **$264,000** | $264,000 |
+| **M7** | 260,000 | 16,900 | 3,450 | 540 | **1,850** | $168.00 | **$310,800** | $310,800 |
+| **M8** | 315,000 | 20,400 | 4,200 | 570 | **2,100** | $172.00 | **$361,200** | $361,200 |
+| **M9** | 380,000 | 24,700 | 5,050 | 620 | **2,380** | $176.00 | **$418,880** | $418,880 |
+| **M10** | 440,000 | 28,600 | 5,850 | 670 | **2,680** | $180.00 | **$482,400** | $482,400 |
+| **M11** | 510,000 | 33,150 | 6,750 | 720 | **3,000** | $182.00 | **$546,000** | $546,000 |
+| **M12** | 580,000 | 37,700 | 7,680 | 780 | **3,350** | $185.00 | **$619,750** | $619,750 |
+| **Total**| **3,120,300** | **202,875** | **41,410** | **5,780** | **3,350** | — | — | **$3,320,000** |
+
+---
+
+### 6.5 Institutional Valuation & Exit Multiples (Year-End Scorecard)
+
+| Valuation Scenario | Ending Year 1 ARR | ARR Multiple | Implied Enterprise Valuation | Target Acquirers / Capital |
+| :--- | :--- | :---: | :--- | :--- |
+| **Conservative (Base)** | **$2,527,200** | **7x – 8x** | **$17,700,000 – $20,200,000** | Private Equity Rollup / B2B RegTech Fund |
+| **Target Trajectory** | **$7,437,000** | **8x – 10x** | **$59,500,000 – $74,370,000** | Strategic Acquirers (Intuit, Stripe, Vista Equity) |
+| **High Growth (Top-3)** | **$16,629,600** | **10x – 12x** | **$166,000,000 – $199,500,000** | Tier-1 Growth Equity (Insight, Bessemer, Thoma Bravo) |
+
+#### Financial Hygiene & Treasury Parameters
+- **Operating Entity**: Barnes Enterprises LLC (Delaware Single Member LLC)
+- **Net Margin Retention**: >94% GAAP Operating Margin
+- **Year 1 Net Operating Profit**: **~$2,800,000+**
+- **Capital Intensity**: Zero external venture debt required; 100% financed from organic customer cash flows.

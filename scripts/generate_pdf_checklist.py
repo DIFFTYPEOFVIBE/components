@@ -228,15 +228,15 @@ def build_pdf():
     story.append(t_incident)
     story.append(Spacer(1, 8))
 
-    # Section 5: 1-Year Financial Trajectory & Valuation Model
-    story.append(Paragraph("5. 1-Year Financial Trajectory &amp; Valuation Model (Target Case)", h1_style))
-    story.append(Paragraph("Model based on 460 pSEO pages, 364 canonical sitemap URLs, $146.50–$185.00 blended ARPU, and 4.0% monthly churn:", body_style))
+    # Section 5: 3-Month, 6-Month Unit Economics & 1-Year Valuation Scale Model
+    story.append(Paragraph("5. 3-Month &amp; 6-Month Unit Economics &amp; 1-Year Valuation Scale Model", h1_style))
+    story.append(Paragraph("<b>Unit Economics Baseline:</b> Starter $49/mo (40%), Growth $149/mo (45%), Agency $399/mo (15%). Blended ARPU expands from $146.50 to $185.00/mo due to net negative revenue churn and multi-state permit scaling. <b>GAAP Gross Margin:</b> &gt;94%.", body_style))
 
     financial_data = [
         [Paragraph("Milestone Horizon", table_header), Paragraph("Monthly Visitors", table_header), Paragraph("Active Subs", table_header), Paragraph("Ending MRR", table_header), Paragraph("Cumulative Cash", table_header), Paragraph("Implied Valuation (8x-12x)", table_header)],
         [Paragraph("<b>Month 1 (Launch)</b>", table_cell_bold), Paragraph("5,800", table_cell), Paragraph("25", table_cell), Paragraph("$3,660 / mo", table_cell_bold), Paragraph("$3,660", table_cell), Paragraph("—", table_cell)],
-        [Paragraph("<b>Month 3 (Q1 End)</b>", table_cell_bold), Paragraph("48,000", table_cell), Paragraph("305", table_cell), Paragraph("$44,680 / mo", table_cell_bold), Paragraph("$63,570", table_cell), Paragraph("$4.2M – $6.4M", table_cell)],
-        [Paragraph("<b>Month 6 (H1 End)</b>", table_cell_bold), Paragraph("210,000", table_cell), Paragraph("1,600", table_cell), Paragraph("$264,000 / mo", table_cell_bold), Paragraph("$585,370", table_cell), Paragraph("$25.0M – $38.0M", table_cell)],
+        [Paragraph("<b>Month 3 (Q1 End)</b>", table_cell_bold), Paragraph("48,000", table_cell), Paragraph("305", table_cell), Paragraph("<b>$44,680 / mo</b>", table_cell_bold), Paragraph("$63,570", table_cell), Paragraph("$4.2M – $6.4M", table_cell)],
+        [Paragraph("<b>Month 6 (H1 End)</b>", table_cell_bold), Paragraph("210,000", table_cell), Paragraph("1,600", table_cell), Paragraph("<b>$264,000 / mo</b>", table_cell_bold), Paragraph("$585,370", table_cell), Paragraph("$25.0M – $38.0M", table_cell)],
         [Paragraph("<b>Month 9 (Scale)</b>", table_cell_bold), Paragraph("380,000", table_cell), Paragraph("2,380", table_cell), Paragraph("$418,880 / mo", table_cell_bold), Paragraph("$1,675,000", table_cell), Paragraph("$40.0M – $60.0M", table_cell)],
         [Paragraph("<b>Month 12 (Year-End)</b>", table_cell_bold), Paragraph("580,000", table_cell), Paragraph("3,350", table_cell), Paragraph("<b>$619,750 / mo</b>", table_cell_bold), Paragraph("<b>$3,320,000</b>", table_cell_bold), Paragraph("<b>$60.0M – $90.0M+</b>", table_cell_bold)],
     ]
@@ -251,7 +251,10 @@ def build_pdf():
         ('ROWBACKGROUNDS', (0,1), (-1,-1), [colors.white, colors.HexColor("#f8fafc")]),
     ]))
     story.append(t_fin)
-    story.append(Spacer(1, 10))
+    story.append(Spacer(1, 6))
+
+    story.append(Paragraph("<b>Q1 Unit Drivers:</b> 359 IndexNow URLs + Above-the-fold SXO estimator converting at 7.8% &bull; <b>H1 Unit Drivers:</b> Head terms rank Top 3 on Google; net negative churn upgrades &bull; <b>H2 Growth:</b> CPA Agency network onboarding 15–20 client stores per firm on $399/mo tier.", body_style))
+    story.append(Spacer(1, 6))
 
     # Executive Signature Box
     story.append(KeepTogether([

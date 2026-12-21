@@ -23,9 +23,9 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const billing = (body.billing || 'monthly').toLowerCase();
-    const tierRaw = (body.tier || 'starter').toLowerCase();
-    const tierKey = billing === 'annual' ? `${tierRaw}_annual` : tierRaw;
-    const priceId = STRIPE_PRICES[tierKey] || STRIPE_PRICES[tierRaw];
+    const tier = (body.tier || 'starter').toLowerCase();
+    const tierKey = billing === 'annual' ? `${tier}_annual` : tier;
+    const priceId = STRIPE_PRICES[tierKey] || STRIPE_PRICES[tier];
 
     if (!priceId) {
       return NextResponse.json(

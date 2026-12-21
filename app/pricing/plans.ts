@@ -2,9 +2,9 @@ export interface PlanTier {
   id: 'starter' | 'growth' | 'agency';
   name: string;
   price: number;
-  annualPrice: number;
-  annualPerMonth: number;
-  annualSavings: number;
+  annualPrice?: number;
+  annualPerMonth?: number;
+  annualSavings?: number;
   jurisdictionCap: string;
   checksCap: string;
   description: string;

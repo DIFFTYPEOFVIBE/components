@@ -2,7 +2,7 @@ import os
 import sys
 from datetime import datetime, timezone
 
-def generate_telemetry_digest(recipient="info@thebarnesenterprises.com"):
+def generate_telemetry_digest(recipient="onzieb@gmail.com"):
     timestamp = datetime.now(timezone.utc).strftime("%B %d, %Y - %H:%M UTC")
     print(f"Generating Executive Telemetry Digest for {recipient}...")
 
@@ -28,15 +28,15 @@ def generate_telemetry_digest(recipient="info@thebarnesenterprises.com"):
     </div>
 
     <div class="card">
-      <div style="color: #94a3b8; font-size: 12px; text-transform: uppercase; font-weight: 700; margin-bottom: 4px;">Platform Scale</div>
-      <div class="metric-value">454 Live Pages</div>
+      <div style="color: #94a3b8; font-size: 12px; text-transform: uppercase; font-weight: 700; margin-bottom: 4px;">Platform Scale &amp; Performance</div>
+      <div class="metric-value">460 Live Pages &bull; Sub-200ms TTFB</div>
       <p style="color: #94a3b8; font-size: 13px; margin: 8px 0 0 0;">
-        65 Sovereign Countries &bull; 33 Trade Corridors &bull; 50 US States &bull; 359 IndexNow URLs
+        65 Sovereign Countries &bull; 33 Trade Corridors &bull; 50 US States &bull; 4 Competitor Comparisons &bull; 364 Canonical URLs
       </p>
     </div>
 
     <div class="card">
-      <h3 style="font-size: 14px; font-weight: 700; color: #ffffff; margin-top: 0;">Commercial Operating Tiers</h3>
+      <h3 style="font-size: 14px; font-weight: 700; color: #ffffff; margin-top: 0;">Commercial Operating Tiers (Live Mode)</h3>
       <table>
         <thead>
           <tr>
@@ -51,19 +51,19 @@ def generate_telemetry_digest(recipient="info@thebarnesenterprises.com"):
             <td><strong>Starter</strong></td>
             <td style="color: #06b6d4; font-weight: 700;">$49 / mo</td>
             <td>5 US States</td>
-            <td style="color: #10b981;">Active</td>
+            <td style="color: #10b981; font-weight: 700;">Active Live</td>
           </tr>
           <tr>
             <td><strong>Growth</strong></td>
             <td style="color: #06b6d4; font-weight: 700;">$149 / mo</td>
             <td>25 States + CSV Vault</td>
-            <td style="color: #10b981;">Active</td>
+            <td style="color: #10b981; font-weight: 700;">Active Live</td>
           </tr>
           <tr>
             <td><strong>Agency</strong></td>
             <td style="color: #06b6d4; font-weight: 700;">$399 / mo</td>
             <td>50 States + Global 65 Regimes</td>
-            <td style="color: #10b981;">Active</td>
+            <td style="color: #10b981; font-weight: 700;">Active Live</td>
           </tr>
         </tbody>
       </table>

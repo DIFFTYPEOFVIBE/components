@@ -11,13 +11,21 @@ const STRIPE_PRICES: Record<string, string> = {
     process.env.STRIPE_PRICE_AGENCY || process.env.STRIPE_PRICE_SCALE || 'price_1UonyTIAW9l3ogyhdnjEwVNq', // $399/mo
   scale:
     process.env.STRIPE_PRICE_SCALE || process.env.STRIPE_PRICE_AGENCY || 'price_1UonyTIAW9l3ogyhdnjEwVNq',
+  starter_annual:
+    process.env.STRIPE_PRICE_STARTER_ANNUAL || 'price_1UouaLIAW9l3ogyhBPhCKPFI', // $490/yr
+  growth_annual:
+    process.env.STRIPE_PRICE_GROWTH_ANNUAL || 'price_1Uoub2IAW9l3ogyhOjQII6E0', // $1,490/yr
+  agency_annual:
+    process.env.STRIPE_PRICE_AGENCY_ANNUAL || 'price_1Uoub2IAW9l3ogyhUBzV6IFe', // $3,990/yr
 };
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const tier = (body.tier || 'starter').toLowerCase();
-    const priceId = STRIPE_PRICES[tier];
+    const billing = (body.billing || 'monthly').toLowerCase();
+    const tierRaw = (body.tier || 'starter').toLowerCase();
+    const tierKey = billing === 'annual' ? `${tierRaw}_annual` : tierRaw;
+    const priceId = STRIPE_PRICES[tierKey] || STRIPE_PRICES[tierRaw];
 
     if (!priceId) {
       return NextResponse.json(

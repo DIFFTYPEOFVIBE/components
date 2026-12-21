@@ -65,8 +65,22 @@ def generate_telemetry_digest(recipient="onzieb@gmail.com"):
             <td>50 States + Global 65 Regimes</td>
             <td style="color: #10b981; font-weight: 700;">Active Live</td>
           </tr>
+          <tr>
+            <td><strong>Annual Plans</strong></td>
+            <td style="color: #10b981; font-weight: 700;">$490 / $1,490 / $3,990 / yr</td>
+            <td>2 Months Free Discount</td>
+            <td style="color: #10b981; font-weight: 700;">Active Live</td>
+          </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="card">
+      <div style="color: #94a3b8; font-size: 12px; text-transform: uppercase; font-weight: 700; margin-bottom: 4px;">Institutional Valuation Trajectory</div>
+      <div class="metric-value">Target Valuation: $81.8M (11.0x ARR)</div>
+      <p style="color: #94a3b8; font-size: 13px; margin: 8px 0 0 0;">
+        <strong>Q1 Target:</strong> $5.9M Valuation ($44.6k MRR) &bull; <strong>H1 Target:</strong> $34.8M Valuation ($264k MRR) &bull; <strong>Year-End:</strong> $81.8M - $92.9M+ (8.0x - 12.5x ARR)
+      </p>
     </div>
 
     <div style="text-align: center; color: #64748b; font-size: 11px; margin-top: 24px;">

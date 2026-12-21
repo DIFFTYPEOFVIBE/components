@@ -32,6 +32,7 @@ ROUTINES = {
     ],
     "friday": [
         ("Stripe Treasury & Payout Audit", "scripts/analytics/stripe_payout_tracker.py", []),
+        ("Enterprise Valuation Acceleration Engine", "scripts/analytics/valuation_tracker.py", []),
     ],
     "saturday": [
         ("Invariant Auto-Healer", "scripts/automation/auto_healer.py", []),

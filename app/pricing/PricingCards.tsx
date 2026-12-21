@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Loader2, Sparkles, ArrowRight } from 'lucide-react';
+import { Check, Loader2, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { PLANS, PlanTier } from './plans';
 
 export default function PricingCards({
@@ -13,6 +13,7 @@ export default function PricingCards({
   currentTier: string;
   apiBaseUrl: string;
 }) {
+  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('annual');
   const [loadingTier, setLoadingTier] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -31,6 +32,7 @@ export default function PricingCards({
         body: JSON.stringify({
           tenant_id: tenantId,
           tier: tierId,
+          billing: billingCycle,
           success_url: `${window.location.origin}/settings/billing?tenant_id=${tenantId}&checkout=success`,
           cancel_url: `${window.location.origin}/pricing?tenant_id=${tenantId}&checkout=cancelled`,
         }),
@@ -50,7 +52,38 @@ export default function PricingCards({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
+      {/* Billing Cycle Selector */}
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-sm">
+        <div className="inline-flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800">
+          <button
+            type="button"
+            onClick={() => setBillingCycle('monthly')}
+            className={`px-4 py-2 rounded-lg font-medium transition-all ${
+              billingCycle === 'monthly'
+                ? 'bg-slate-800 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Monthly Billing
+          </button>
+          <button
+            type="button"
+            onClick={() => setBillingCycle('annual')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
+              billingCycle === 'annual'
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <span>Annual Prepayment</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              Save 2 Months Free
+            </span>
+          </button>
+        </div>
+      </div>
+
       {errorMsg && (
         <div className="max-w-xl mx-auto p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm text-center">
           {errorMsg}
@@ -61,6 +94,11 @@ export default function PricingCards({
         {PLANS.map((plan) => {
           const isCurrent = currentTier.toLowerCase() === plan.id;
           const isLoading = loadingTier === plan.id;
+          const isAnnual = billingCycle === 'annual';
+          const displayPrice = isAnnual ? plan.annualPerMonth : plan.price;
+          const subText = isAnnual
+            ? `/month ($${plan.annualPrice}/yr)`
+            : '/month';
 
           return (
             <div
@@ -91,11 +129,19 @@ export default function PricingCards({
                   <p className="text-sm text-slate-400 mt-2">{plan.description}</p>
                 </div>
 
-                <div className="flex items-baseline gap-1 border-y border-slate-800/80 py-4">
-                  <span className="text-4xl font-extrabold tracking-tight text-white">
-                    ${plan.price}
-                  </span>
-                  <span className="text-sm text-slate-400">/month</span>
+                <div className="border-y border-slate-800/80 py-4">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-4xl font-extrabold tracking-tight text-white">
+                      ${displayPrice}
+                    </span>
+                    <span className="text-sm text-slate-400">{subText}</span>
+                  </div>
+                  {isAnnual && (
+                    <div className="mt-2 text-xs font-medium text-emerald-400 flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                      Save ${plan.annualSavings}/year with annual prepayment
+                    </div>
+                  )}
                 </div>
 
                 <div className="text-xs font-medium text-emerald-400">
@@ -133,7 +179,7 @@ export default function PricingCards({
                     'Current Active Plan'
                   ) : (
                     <>
-                      Activate {plan.name}
+                      Activate {plan.name} {isAnnual ? '(Annual)' : ''}
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}

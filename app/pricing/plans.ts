@@ -2,6 +2,9 @@ export interface PlanTier {
   id: 'starter' | 'growth' | 'agency';
   name: string;
   price: number;
+  annualPrice: number;
+  annualPerMonth: number;
+  annualSavings: number;
   jurisdictionCap: string;
   checksCap: string;
   description: string;
@@ -14,6 +17,9 @@ export const PLANS: PlanTier[] = [
     id: 'starter',
     name: 'Starter',
     price: 49,
+    annualPrice: 490,
+    annualPerMonth: 41,
+    annualSavings: 98,
     jurisdictionCap: '5 Monitored States',
     checksCap: '1,000 Rule Checks / Mo',
     description: 'Essential economic nexus surveillance for emerging merchants and early-stage SaaS.',
@@ -29,6 +35,9 @@ export const PLANS: PlanTier[] = [
     id: 'growth',
     name: 'Growth',
     price: 149,
+    annualPrice: 1490,
+    annualPerMonth: 124,
+    annualSavings: 298,
     jurisdictionCap: '25 Monitored States',
     checksCap: '10,000 Rule Checks / Mo',
     description: 'Full multi-state surveillance and automated audit defense for high-velocity merchants.',
@@ -46,6 +55,9 @@ export const PLANS: PlanTier[] = [
     id: 'agency',
     name: 'Agency / Enterprise',
     price: 399,
+    annualPrice: 3990,
+    annualPerMonth: 332,
+    annualSavings: 798,
     jurisdictionCap: 'All 50 States + Global VAT/GST',
     checksCap: '100,000 Rule Checks / Mo',
     description: 'Comprehensive nationwide and cross-border nexus coverage with multi-entity support.',

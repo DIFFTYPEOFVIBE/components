@@ -35,6 +35,7 @@ ROUTINES = {
     ],
     "saturday": [
         ("Invariant Auto-Healer", "scripts/automation/auto_healer.py", []),
+        ("Ferrari 7-Pillar Benchmark Verification", "scripts/seo/verify_ferrari_seo.py", []),
     ],
     "sunday": [
         ("Site Performance & 404 Sentinel", "scripts/seo/site_sentinel.py", []),

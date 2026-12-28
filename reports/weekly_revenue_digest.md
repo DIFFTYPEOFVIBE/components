@@ -1,5 +1,5 @@
 # GlobalTaxNexus Weekly Executive Revenue Digest
-**Generated At**: 2026-12-21T21:53:18.335717+00:00  
+**Generated At**: 2026-12-28T23:34:09.604647+00:00  
 **Reporting Entity**: Barnes Enterprises LLC  
 **Target Operating Model**: $1.5M - $2.6M ARR Run Rate  
 

@@ -6,7 +6,7 @@ import NexusThresholdCalculator from "@/components/compliance/NexusThresholdCalc
 export const revalidate = 3600;
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://example.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://globaltaxnexus.com"
 ).replace(/\/$/, "");
 
 const API_BASE_URL = (

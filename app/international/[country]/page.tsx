@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
   if (!regime) return { title: 'Country Not Found' };
 
   return {
-    title: `${regime.countryName} Digital Services ${regime.regimeType} Threshold (2026) | GlobalTaxNexus`,
-    description: `Official 2026 cross-border digital compliance guide for ${regime.countryName}: ${regime.statutoryThreshold}, ${regime.standardRate} tax rate, and ${regime.taxAuthority} registration requirements.`,
+    title: `${regime.countryName} ${regime.regimeType} & Digital Tax Compliance (2026 Guide) | GlobalTaxNexus`,
+    description: `Complete 2026 cross-border tax guide for ${regime.countryName}. Standard rate: ${regime.standardRate}, statutory threshold: ${regime.statutoryThreshold} (${regime.thresholdUsdApprox}), and ${regime.taxAuthority} foreign seller registration rules.`,
     alternates: {
       canonical: `https://globaltaxnexus.com/international/${regime.slug}`,
     },
@@ -92,9 +92,35 @@ export default function CountryRegimePage({ params }: CountryPageProps) {
     ],
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://globaltaxnexus.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'International',
+        item: 'https://globaltaxnexus.com/international',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: regime.countryName,
+        item: `https://globaltaxnexus.com/international/${regime.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Header */}
       <header className="border-b border-slate-800/80 px-6 lg:px-12 py-4 flex items-center justify-between max-w-7xl mx-auto w-full backdrop-blur-md sticky top-0 z-40 bg-[#070b14]/90">
@@ -174,6 +200,38 @@ export default function CountryRegimePage({ params }: CountryPageProps) {
           </div>
         </div>
 
+        {/* Interactive VAT Calculator (Above the Fold) */}
+        <InternationalVatCalculator
+          countryName={regime.countryName}
+          standardRate={regime.standardRate}
+          currency={regime.currency}
+          regimeType={regime.regimeType}
+          b2bReverseCharge={regime.b2bReverseCharge}
+        />
+
+        {/* Instant Multi-Currency CSV Audit Widget CTA */}
+        <div className="p-6 rounded-3xl bg-gradient-to-r from-[#0c1222] via-[#0e172e] to-[#0c1222] border border-cyan-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-cyan-950/20">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/20">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              Automated Non-Resident Audit Engine
+            </div>
+            <h3 className="text-base font-extrabold text-white">
+              Exporting to {regime.countryName}? Check Your Statutory Exposure in 60s
+            </h3>
+            <p className="text-xs text-slate-400 max-w-xl">
+              Upload your Stripe, Shopify, or billing CSV. Our autonomous engine flags cross-border VAT obligations, B2B reverse charge exemptions, and currency thresholds without storing your customer data.
+            </p>
+          </div>
+          <Link
+            href="/audit"
+            className="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold text-sm text-black shadow-lg shadow-cyan-500/25 transition flex items-center gap-2"
+          >
+            <FileSpreadsheet className="w-4 h-4" />
+            Upload CSV & Audit Liability
+          </Link>
+        </div>
+
         {/* Detailed Guidelines */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 rounded-3xl bg-[#0c1222] border border-slate-800 space-y-3">
@@ -196,14 +254,6 @@ export default function CountryRegimePage({ params }: CountryPageProps) {
             </p>
           </div>
         </div>
-        {/* Interactive VAT Calculator */}
-        <InternationalVatCalculator
-          countryName={regime.countryName}
-          standardRate={regime.standardRate}
-          currency={regime.currency}
-          regimeType={regime.regimeType}
-          b2bReverseCharge={regime.b2bReverseCharge}
-        />
 
         {/* OECD Evidence Sourcing Protocol */}
         <div className="p-6 sm:p-8 rounded-3xl bg-[#0c1222] border border-slate-800 space-y-5">

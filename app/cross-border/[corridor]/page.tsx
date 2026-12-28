@@ -17,6 +17,7 @@ import {
 import { TRADE_CORRIDORS, TradeCorridor } from '@/lib/crossBorderCorridors';
 import { INTERNATIONAL_REGIMES } from '@/lib/internationalRegimes';
 import { REGULATORY_DISCLAIMER } from '@/lib/jurisdictions';
+import InternationalVatCalculator from '@/components/compliance/InternationalVatCalculator';
 import GlobalFooter from '@/app/components/GlobalFooter';
 
 interface CorridorPageProps {
@@ -32,8 +33,8 @@ export async function generateMetadata({ params }: CorridorPageProps): Promise<M
   if (!corridor) return { title: 'Corridor Not Found' };
 
   return {
-    title: `Selling from ${corridor.fromCountry} to ${corridor.toCountry}: Tax & VAT Guide (2026) | GlobalTaxNexus`,
-    description: `Official cross-border tax guide for selling digital services from ${corridor.fromCountry} to ${corridor.toCountry}: ${corridor.destinationThreshold}, B2B reverse charge, and invoice requirements.`,
+    title: `${corridor.fromCountry} to ${corridor.toCountry} Cross-Border Tax & VAT Guide (2026) | GlobalTaxNexus`,
+    description: `Selling from ${corridor.fromCountry} to ${corridor.toCountry}? 2026 trade compliance guide: ${corridor.destinationThreshold} statutory threshold, ${corridor.destinationRate} destination rate, B2B reverse charge, and invoicing requirements.`,
     alternates: {
       canonical: `https://globaltaxnexus.com/cross-border/${corridor.slug}`,
     },
@@ -86,9 +87,35 @@ export default function TradeCorridorPage({ params }: CorridorPageProps) {
     ],
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://globaltaxnexus.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Cross-Border',
+        item: 'https://globaltaxnexus.com/cross-border',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: `${corridor.fromCountry} to ${corridor.toCountry}`,
+        item: `https://globaltaxnexus.com/cross-border/${corridor.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Header */}
       <header className="border-b border-slate-800/80 px-6 lg:px-12 py-4 flex items-center justify-between max-w-7xl mx-auto w-full backdrop-blur-md sticky top-0 z-40 bg-[#070b14]/90">
@@ -169,6 +196,40 @@ export default function TradeCorridorPage({ params }: CorridorPageProps) {
               Portal <ExternalLink className="w-3 h-3" />
             </a>
           </div>
+        </div>
+
+        {/* Interactive Destination VAT/GST Calculator (Above the Fold) */}
+        {destRegime && (
+          <InternationalVatCalculator
+            countryName={destRegime.countryName}
+            standardRate={destRegime.standardRate}
+            currency={destRegime.currency}
+            regimeType={destRegime.regimeType}
+            b2bReverseCharge={destRegime.b2bReverseCharge}
+          />
+        )}
+
+        {/* Instant Cross-Border Audit CTA */}
+        <div className="p-6 rounded-3xl bg-gradient-to-r from-[#0c1222] via-[#0e172e] to-[#0c1222] border border-cyan-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-cyan-950/20">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/20">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              Bilateral Cross-Border Audit Engine
+            </div>
+            <h3 className="text-base font-extrabold text-white">
+              Selling from {corridor.fromCountry} to {corridor.toCountry}? Verify Obligations Instantly
+            </h3>
+            <p className="text-xs text-slate-400 max-w-xl">
+              Upload your transaction ledger to evaluate {corridor.destinationThreshold} thresholds, tax residency evidence, and reverse charge qualifications in under 60 seconds.
+            </p>
+          </div>
+          <Link
+            href="/audit"
+            className="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold text-sm text-black shadow-lg shadow-cyan-500/25 transition flex items-center gap-2"
+          >
+            <FileSpreadsheet className="w-4 h-4" />
+            Audit {corridor.toCountry} Exposure
+          </Link>
         </div>
 
         {/* Detailed B2C and B2B Rules */}

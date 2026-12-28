@@ -15,6 +15,7 @@ import {
   BadgeAlert,
 } from 'lucide-react';
 import { DECISION_ENGINE_DATA } from '@/lib/decisionEngine';
+import NexusThresholdCalculator from '@/components/NexusThresholdCalculator';
 import GlobalFooter from '@/app/components/GlobalFooter';
 
 const REGULATORY_DISCLAIMER =
@@ -39,8 +40,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `Do I Need to Collect Sales Tax in ${data.stateName}? (2026 Checklist) | GlobalTaxNexus`,
-    description: `Evaluate your sales tax collection obligations in ${data.stateName}. Review physical nexus rules, economic nexus thresholds (${data.economicThresholdSummary}), and marketplace facilitator exemptions.`,
+    title: `Do I Need to Collect Sales Tax in ${data.stateName}? (2026 Nexus Guide) | GlobalTaxNexus`,
+    description: `Determine if your business must collect sales tax in ${data.stateName}. 2026 statutory rules: ${data.economicThresholdSummary}, physical vs. economic nexus triggers, remote seller exceptions, and permit requirements.`,
     alternates: {
       canonical: `https://globaltaxnexus.com/do-i-need-to-collect/${data.slug}`,
     },
@@ -86,11 +87,40 @@ export default async function StateCollectionDecisionPage({ params }: PageProps)
     ],
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://globaltaxnexus.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Do I Need to Collect?',
+        item: 'https://globaltaxnexus.com/do-i-need-to-collect',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: item.stateName,
+        item: `https://globaltaxnexus.com/do-i-need-to-collect/${item.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <header className="border-b border-slate-800/80 px-6 lg:px-12 py-4 flex items-center justify-between max-w-7xl mx-auto w-full backdrop-blur-md sticky top-0 z-40 bg-[#070b14]/90">
         <Link href="/" className="flex items-center gap-3">
@@ -142,6 +172,51 @@ export default async function StateCollectionDecisionPage({ params }: PageProps)
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
             Under {item.stateName} revenue statutes and post-Wayfair economic nexus laws, out-of-state remote sellers must collect sales tax if they maintain physical presence or exceed statutory sales thresholds into the state.
           </p>
+        </div>
+
+        {/* Interactive State Nexus Threshold Calculator (Above the Fold) */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Scale className="w-5 h-5 text-cyan-400" />
+                Interactive {item.stateName} Nexus Simulator
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Adjust your sales volume and transactions to instantly determine whether your business triggers {item.stateName} economic nexus.
+              </p>
+            </div>
+          </div>
+          <NexusThresholdCalculator
+            stateName={item.stateName}
+            stateCode={item.stateCode}
+            stateSlug={item.slug}
+            ruleSlug={item.slug}
+            defaultRevenueThreshold={100000}
+          />
+        </div>
+
+        {/* Instant Multi-State Audit CTA */}
+        <div className="p-6 rounded-3xl bg-gradient-to-r from-[#0c1222] via-[#0e172e] to-[#0c1222] border border-cyan-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-cyan-950/20">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/20">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              Automated 50-State Wayfair Audit
+            </div>
+            <h3 className="text-base font-extrabold text-white">
+              Selling to {item.stateName} &amp; Other States? Audit All 50 States at Once
+            </h3>
+            <p className="text-xs text-slate-400 max-w-xl">
+              Upload your transaction CSV. Our client-side analyzer checks your exposure against {item.stateName} statutes and all 45 sales tax states simultaneously without transmitting private records.
+            </p>
+          </div>
+          <Link
+            href="/audit"
+            className="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold text-sm text-black shadow-lg shadow-cyan-500/25 transition flex items-center gap-2"
+          >
+            <FileSpreadsheet className="w-4 h-4" />
+            Upload CSV &amp; Audit Free
+          </Link>
         </div>
 
         {/* Decision Checklist Cards */}

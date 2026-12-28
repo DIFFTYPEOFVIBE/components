@@ -15,6 +15,7 @@ import {
   Info,
 } from 'lucide-react';
 import { INDUSTRY_GUIDES } from '@/lib/industries';
+import InstantNexusLeadCapture from '@/components/compliance/InstantNexusLeadCapture';
 import GlobalFooter from '@/app/components/GlobalFooter';
 
 const REGULATORY_DISCLAIMER =
@@ -39,8 +40,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${guide.name} Sales Tax Guide (2026) | GlobalTaxNexus`,
-    description: `${guide.summary} Detailed taxability matrix, physical & economic nexus triggers, and audit defense strategies.`,
+    title: `${guide.name} US Sales Tax & Economic Nexus Guide (2026) | GlobalTaxNexus`,
+    description: `Complete 2026 sales tax compliance guide for ${guide.name.toLowerCase()} businesses. Taxability matrix, physical & economic nexus triggers, marketplace facilitator rules, and audit defense.`,
     alternates: {
       canonical: `https://globaltaxnexus.com/industries/${guide.slug}`,
     },
@@ -86,11 +87,40 @@ export default async function IndustryGuidePage({ params }: PageProps) {
     ],
   };
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: 'https://globaltaxnexus.com',
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Industries',
+        item: 'https://globaltaxnexus.com/industries',
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: guide.name,
+        item: `https://globaltaxnexus.com/industries/${guide.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <header className="border-b border-slate-800/80 px-6 lg:px-12 py-4 flex items-center justify-between max-w-7xl mx-auto w-full backdrop-blur-md sticky top-0 z-40 bg-[#070b14]/90">
         <Link href="/" className="flex items-center gap-3">
@@ -142,6 +172,32 @@ export default async function IndustryGuidePage({ params }: PageProps) {
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
             {guide.summary}
           </p>
+        </div>
+
+        {/* Interactive Industry Nexus Exposure Estimator (Above the Fold) */}
+        <InstantNexusLeadCapture />
+
+        {/* Instant Multi-State Audit CTA */}
+        <div className="p-6 rounded-3xl bg-gradient-to-r from-[#0c1222] via-[#0e172e] to-[#0c1222] border border-cyan-800/40 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-cyan-950/20">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/20">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              Automated Industry Audit Sandbox
+            </div>
+            <h3 className="text-base font-extrabold text-white">
+              Operating in {guide.name}? Audit Your Sales Tax Risk in 60s
+            </h3>
+            <p className="text-xs text-slate-400 max-w-xl">
+              Upload your transaction ledger to evaluate marketplace facilitator exemptions, remote employee nexus, and economic thresholds across all 50 states.
+            </p>
+          </div>
+          <Link
+            href="/audit"
+            className="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-bold text-sm text-black shadow-lg shadow-cyan-500/25 transition flex items-center gap-2"
+          >
+            <FileSpreadsheet className="w-4 h-4" />
+            Upload CSV &amp; Audit Free
+          </Link>
         </div>
 
         {/* Primary Audit Risk Alert */}

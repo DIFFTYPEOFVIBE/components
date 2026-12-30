@@ -1,7 +1,7 @@
 # Google Search Console Indexing Audit
-**Audit Timestamp**: 2026-12-23T19:44:26.209744+00:00  
+**Audit Timestamp**: 2026-12-30T20:28:36.671465+00:00  
 **Sitemap URL**: `https://globaltaxnexus.com/sitemap.xml`  
-**Canonical URLs Identified**: 364  
+**Canonical URLs Identified**: 363  
 **Accidental Noindex Tags**: 0 Detected  
 **Index Health**: 100% Crawlable  
 
